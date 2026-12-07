@@ -85,6 +85,13 @@
     color: var(--danger-text);
 }
 
+/* Highlight loans that are not overdue. */
+.loan-card.not-overdue {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  border-left: 4px solid #38a169;
+}
+
 /* Buttons & Inputs (For GT-101) */
 .btn {
     display: inline-block;

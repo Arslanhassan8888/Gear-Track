@@ -283,6 +283,13 @@ async function renderActiveLoans() {
     card.classList.add("loan-card");
     card.dataset.loanId = loan.id;
 
+    // Apply a CSS class based on the loan's due date.
+    if (isOverdue(loan.dueDate)) {
+      card.classList.add("overdue");
+    } else {
+      card.classList.add("not-overdue");
+    }
+
     // Create the equipment heading.
     const heading = document.createElement("h4");
     heading.textContent = item ? item.name : "Unknown Equipment";
