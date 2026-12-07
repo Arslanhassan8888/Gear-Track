@@ -299,6 +299,15 @@ async function renderActiveLoans() {
     button.type = "button";
     button.textContent = "Mark Returned";
 
+    // Handle the equipment return.
+    button.addEventListener("click", async () => {
+      try {
+        await dataService.returnLoan(loan.id);
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
     // Add the button to the loan card.
     card.append(button);
 
