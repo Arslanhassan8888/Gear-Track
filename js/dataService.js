@@ -151,6 +151,12 @@ export const dataService = {
     return newLoan;
   },
 
+  /**
+   * Marks an active loan as returned and makes its equipment available.
+   * @param {string} loanId - The ID of the loan to return.
+   * @returns {Promise<Loan>} The updated loan record.
+   * @throws {Error} If the loan is invalid or the equipment is missing.
+   */
   async returnLoan(loanId) {
     const loans = await this.getLoans();
 
@@ -170,7 +176,7 @@ export const dataService = {
 
     // Find the equipment associated with the loan.
     const equipment = await this.getEquipment();
-    
+
     const item = equipment.find((record) => {
       return record.id === loan.equipmentId;
     });
@@ -179,5 +185,62 @@ export const dataService = {
     if (!item) {
       throw new Error("Equipment not found.");
     }
+
+    // Update the loan and equipment statuses.
+    loan.status = "returned";
+    item.status = "available";
+
+    // Save the updated loans and equipment to localStorage.
+    localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+    localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
+
+    return loan;
+  },
+
+  /**
+ * Marks an active loan as returned and makes its equipment available.
+ * @param {string} loanId - The ID of the loan to return.
+ * @returns {Promise<Loan>} The updated loan record.
+ * @throws {Error} If the loan is invalid or the equipment is missing.
+ */
+
+  async returnLoan(loanId) {
+    const loans = await this.getLoans();
+
+    const loan = loans.find((record) => {
+      return record.id === loanId;
+    });
+
+    // Check if the loan exists.
+    if (!loan) {
+      throw new Error("Loan not found.");
+    }
+
+    // Prevent non-active loans from being returned.
+    if (loan.status !== "active") {
+      throw new Error("This loan is not active.");
+    }
+
+    // Find the equipment associated with the loan.
+    const equipment = await this.getEquipment();
+
+    const item = equipment.find((record) => {
+      return record.id === loan.equipmentId;
+    });
+
+    // Check if the associated equipment exists.
+    if (!item) {
+      throw new Error("Equipment not found.");
+    }
+
+    // Update the loan and equipment statuses.
+    loan.status = "returned";
+    item.status = "available";
+
+    // Save the updated loans and equipment to localStorage.
+    localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+    localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
+
+    return loan;
   },
 };
