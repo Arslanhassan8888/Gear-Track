@@ -120,6 +120,7 @@ function initialiseCheckoutModal() {
  *
  * @returns {Promise<void>} Resolves when the dropdown is ready.
  */
+
 async function initialiseCategoryFilter() {
   const categoryFilter = document.getElementById("category-filter");
 
@@ -158,6 +159,7 @@ async function initialiseCategoryFilter() {
  * @param {string} selectedCategory - Category to display, or "all".
  * @returns {Promise<void>} Resolves when the list has been rendered.
  */
+
 async function renderEquipmentList(selectedCategory = "all") {
   // Find the HTML element where the equipment cards will be displayed.
   const container = document.getElementById("equipment-list");
@@ -226,22 +228,28 @@ async function renderEquipmentList(selectedCategory = "all") {
 }
 
 /**
- * Renders the loan cards using safe DOM methods.
+ * Renders the active loan cards using safe DOM methods.
  *
  * Retrieves loan and equipment records from dataService.
- * Displays loan information safely without interpreting dynamic
+ * Displays only active loans without interpreting dynamic
  * values as HTML.
  *
  * @returns {Promise<void>} Resolves when rendering is complete.
  */
+
 async function renderActiveLoans() {
   const container = document.getElementById("active-loans-list");
 
   const loans = await dataService.getLoans();
   const equipment = await dataService.getEquipment();
 
-  // Display a message when no loans are found.
-  if (loans.length === 0) {
+  // Filter the loans to display only active records.
+  const activeLoans = loans.filter((loan) => {
+    return loan.status === "active";
+  });
+
+  // Display a message when no active loans are found.
+  if (activeLoans.length === 0) {
     const message = document.createElement("p");
     message.textContent = "No active loans.";
 
@@ -249,8 +257,8 @@ async function renderActiveLoans() {
     return;
   }
 
-  // Create a card for each loan.
-  const cards = loans.map((loan) => {
+  // Create a card for each active loan.
+  const cards = activeLoans.map((loan) => {
     // Find the equipment associated with the loan.
     const item = equipment.find((e) => e.id === loan.equipmentId);
 
@@ -284,6 +292,15 @@ async function renderActiveLoans() {
 
     // Add the details to the loan card.
     card.append(heading, borrower, dueDate);
+
+    // Create the Mark Returned button.
+    const button = document.createElement("button");
+    button.classList.add("btn");
+    button.type = "button";
+    button.textContent = "Mark Returned";
+
+    // Add the button to the loan card.
+    card.append(button);
 
     return card;
   });
