@@ -151,7 +151,6 @@ export const dataService = {
     return newLoan;
   },
 
-  //
   async returnLoan(loanId) {
     const loans = await this.getLoans();
 
@@ -167,6 +166,18 @@ export const dataService = {
     // Prevent non-active loans from being returned.
     if (loan.status !== "active") {
       throw new Error("This loan is not active.");
+    }
+
+    // Find the equipment associated with the loan.
+    const equipment = await this.getEquipment();
+    
+    const item = equipment.find((record) => {
+      return record.id === loan.equipmentId;
+    });
+
+    // Check if the associated equipment exists.
+    if (!item) {
+      throw new Error("Equipment not found.");
     }
   },
 };
