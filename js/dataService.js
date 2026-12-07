@@ -150,4 +150,13 @@ export const dataService = {
     localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
     return newLoan;
   },
+
+  async returnLoan(loanId){
+    const loans = await this.getLoans();
+
+    const loan = loan.find((loan)=> {
+      return loan.id === loanId;
+    })
+
+  }
 };
