@@ -226,6 +226,22 @@ async function renderEquipmentList(selectedCategory = "all") {
   // Replace the previous cards with the filtered cards.
   container.replaceChildren(...cards);
 }
+/**
+ * Checks whether a loan is overdue.
+ *
+ * @param {string} dueDate - The loan return date.
+ * @returns {boolean} True if the due date is before today.
+ */
+function isOverdue(dueDate) {
+  // Get today's date and reset the time to midnight.
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Convert the due date to a local date at midnight.
+  const returnDate = new Date(dueDate + "T00:00:00");
+
+  return returnDate < today;
+}
 
 /**
  * Renders the active loan cards using safe DOM methods.
@@ -288,7 +304,9 @@ async function renderActiveLoans() {
     const dueDateLabel = document.createElement("strong");
     dueDateLabel.textContent = "Due Date: ";
 
-    dueDate.append(dueDateLabel, ` ${loan.dueDate}`);
+    const formattedDate = loan.dueDate.split("-").reverse().join("-");
+
+    dueDate.append(dueDateLabel, ` ${formattedDate}`);
 
     // Add the details to the loan card.
     card.append(heading, borrower, dueDate);
