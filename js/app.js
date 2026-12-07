@@ -295,15 +295,21 @@ async function renderActiveLoans() {
     heading.textContent = item ? item.name : "Unknown Equipment";
 
     // Create the borrower details.
+    // Create the borrower name details.
     const borrower = document.createElement("p");
 
     const borrowerLabel = document.createElement("strong");
     borrowerLabel.textContent = "Borrower: ";
 
-    borrower.append(
-      borrowerLabel,
-      ` ${loan.borrowerName} (${loan.borrowerEmail})`,
-    );
+    borrower.append(borrowerLabel, loan.borrowerName);
+
+    // Create the borrower email details.
+    const email = document.createElement("p");
+
+    const emailLabel = document.createElement("strong");
+    emailLabel.textContent = "Email: ";
+
+    email.append(emailLabel, loan.borrowerEmail);
 
     // Create the due date details.
     const dueDate = document.createElement("p");
@@ -316,7 +322,7 @@ async function renderActiveLoans() {
     dueDate.append(dueDateLabel, ` ${formattedDate}`);
 
     // Add the details to the loan card.
-    card.append(heading, borrower, dueDate);
+    card.append(heading, borrower, email,dueDate);
 
     // Create the Mark Returned button.
     const button = document.createElement("button");
