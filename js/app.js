@@ -303,6 +303,13 @@ async function renderActiveLoans() {
     button.addEventListener("click", async () => {
       try {
         await dataService.returnLoan(loan.id);
+
+        // Keep the selected category.
+        const categoryFilter = document.getElementById("category-filter");
+
+        // Refresh both lists without reloading.
+        await renderEquipmentList(categoryFilter.value);
+        await renderActiveLoans();
       } catch (error) {
         alert(error.message);
       }
