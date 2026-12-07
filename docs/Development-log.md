@@ -419,3 +419,123 @@ Overall, I met the GT-101 acceptance criteria while improving my understanding o
 I used ChatGPT to support my understanding of HTML dialog elements, JavaScript event handling, asynchronous operations, validation, error handling and CSS layout techniques and Cypress isolation test using a different port.
 
 AI also supported the exploration of alternative implementations, suggested code examples and assisted with debugging and test planning. I reviewed the suggestions, adapted them to the existing GearTrack structure and verified the functionality through manual and automated testing.
+
+
+## 6. GT-104 — Return Equipment Flow
+
+**Files modified:** `js/dataService.js`, `js/app.js`, `cypress/e2e/app.cy.js`
+
+### 6.1 Problem Analysis
+
+The original GearTrack application allowed equipment to be borrowed but did not provide functionality for returning it.
+
+The GT-104 ticket required a return action for each active loan. When equipment is returned, the loan status must change to `returned`, the equipment status must change to `available`, and the loan must disappear from the Active Loans section.
+
+Both sections must update automatically without reloading the page.
+
+### 6.2 Alternative Solutions
+
+**Alternative 1 — Delete the loan record**
+
+One possible solution was to remove the loan record completely when equipment was returned. This would simplify the management of active loans. However, previous loan information would be permanently lost, making it difficult to maintain a loan history.
+
+**Alternative 2 — Update the loan status**
+
+Another solution was to retain the loan record and change its status from `active` to `returned`. This would preserve historical information and allow the application to distinguish between active and completed loans.
+
+**Alternative 3 — Separate active and returned loan collections**
+
+Another approach would be to maintain separate collections for active and returned loans. However, this would introduce additional data management operations and unnecessary complexity for the current application.
+
+### 6.3 Research and Learning
+
+I explored how JavaScript array methods such as `find()` and `filter()` could be used to locate individual records and display only active loans.
+
+I reviewed how native HTML buttons and `aria-label` attributes could improve accessibility.
+
+### 6.4 Selected Solution and Justification
+
+I selected the status update approach because it preserves loan history without introducing additional data collections.
+
+I decided to implement the return operation inside `dataService.js` to maintain the existing Separation of Concerns principle.
+
+The interface remains responsible for displaying information and handling user interactions, while the data service manages validation, status updates and data persistence.
+
+I used `find()` to locate individual loan and equipment records and `filter()` to display only active loans.
+
+### 6.5 Implementation
+
+I first created the asynchronous `returnLoan(loanId)` method inside `dataService.js`.
+
+The method retrieves the loan records and uses `find()` to locate the loan associated with the provided ID.
+
+I introduced validation to check whether the loan exists, whether its status is active and whether the associated equipment exists. If any of these conditions are not satisfied, the method throws an error.
+
+After successful validation, the loan status is changed to `returned`, and the equipment status is changed to `available`. Both updated arrays are then saved in `localStorage`.
+
+In `app.js`, I modified `renderActiveLoans()` to use `filter()` so that only loans with an active status are displayed.
+
+I also added a message informing the user when there are no active loans.
+
+I created a Mark Returned button for each active loan using `document.createElement()` and `textContent`, maintaining the secure DOM rendering approach introduced in GT-103.
+
+An asynchronous click event listener calls `dataService.returnLoan()` and uses `try...catch` to handle possible errors.
+
+After a successful return, the existing `renderEquipmentList()` and `renderActiveLoans()` functions refresh both sections without reloading the page. The currently selected equipment category is preserved.
+
+Finally, I added an `aria-label` containing the equipment name to make each return button more descriptive for screen reader users.
+
+### 6.6 Testing and Error Simulation
+
+I carried out manual testing using the browser and automated testing using Cypress.
+
+During manual testing, I verified the following:
+
+- Returning equipment removes its loan from the Active Loans section. **Passed.**
+- Returned equipment becomes available and displays a Checkout button. **Passed.**
+- Updated statuses remain saved after refreshing the browser. **Passed.**
+- The selected equipment category remains unchanged after a return. **Passed.**
+- A message appears when there are no active loans. **Passed.**
+- Previously returned equipment can be borrowed again. **Passed.**
+- The Mark Returned button can be accessed using the Tab key and activated using Enter. **Passed.**
+
+For automated testing, I implemented three Cypress tests covering:
+
+- Displaying the Mark Returned button for active loans.
+- Returning equipment and automatically updating both lists.
+- Preserving the returned equipment status after refreshing the page.
+
+I reused the existing Cypress test environment on port `5501` and the shared `beforeEach()` function to prepare fresh sample data before each test.
+
+### 6.7 Problems Encountered and Fixes
+
+**Problem 1 — Cypress could not find the active loan card**
+
+During automated testing, Cypress failed to locate the `.loan-card` element.
+
+I investigated the test structure and discovered that the GT-104 test group had been placed outside the main GearTrack `describe()` block.
+
+As a result, the shared `beforeEach()` function was not executed, meaning that the application was not opened and the sample data was not prepared.
+
+I corrected the closing brackets and moved the GT-104 test group inside the main GearTrack test group. This allowed the tests to access the existing test preparation functionality.
+
+### 6.8 Critical Reflection and Learning Outcomes
+
+GT-104 improved my understanding of updating related records, preserving loan history and validating data before making changes.
+
+Reusing existing rendering functions reduced code duplication, while Cypress testing improved my understanding of test organisation and data persistence.
+
+A remaining limitation is that loan and equipment records are saved separately in `localStorage`. In future, database transactions could improve data consistency.
+
+### 6.9 References
+
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label
+
+### 6.10 AI Use
+
+I used ChatGPT to support my understanding of loan status management, JavaScript array methods, asynchronous operations, defensive programming and accessibility.
+
+AI also provided implementation examples, assisted with debugging the Cypress test structure and supported the planning of manual and automated tests. I reviewed the suggestions and integrated them into the existing GearTrack application.
