@@ -117,16 +117,16 @@ export const dataService = {
     return JSON.parse(data) || [];
   },
 
- /**
- * Saves a new loan and updates the equipment status.
- *
- * Checks that the selected equipment exists and is available
- * before creating a new loan record.
- *
- * @param {NewLoanData} loanData - Details of the new loan.
- * @returns {Promise<Loan>} The newly created loan.
- * @throws {Error} If the equipment is not available.
- */
+  /**
+   * Saves a new loan and updates the equipment status.
+   *
+   * Checks that the selected equipment exists and is available
+   * before creating a new loan record.
+   *
+   * @param {NewLoanData} loanData - Details of the new loan.
+   * @returns {Promise<Loan>} The newly created loan.
+   * @throws {Error} If the equipment is not available.
+   */
   async saveLoan(loanData) {
     const loans = await this.getLoans();
     // Check that the equipment exists and is available.
@@ -151,12 +151,22 @@ export const dataService = {
     return newLoan;
   },
 
-  async returnLoan(loanId){
+  //
+  async returnLoan(loanId) {
     const loans = await this.getLoans();
 
-    const loan = loan.find((loan)=> {
-      return loan.id === loanId;
-    })
+    const loan = loans.find((record) => {
+      return record.id === loanId;
+    });
 
-  }
+    // Check if the loan exists.
+    if (!loan) {
+      throw new Error("Loan not found.");
+    }
+
+    // Prevent non-active loans from being returned.
+    if (loan.status !== "active") {
+      throw new Error("This loan is not active.");
+    }
+  },
 };
