@@ -299,6 +299,9 @@ async function renderActiveLoans() {
     button.type = "button";
     button.textContent = "Mark Returned";
 
+    // Provide an accessible name for the return button.
+    button.setAttribute("aria-label", `Mark Returned: ${heading.textContent}`);
+
     // Handle the equipment return.
     button.addEventListener("click", async () => {
       try {
