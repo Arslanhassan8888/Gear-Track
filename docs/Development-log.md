@@ -670,3 +670,117 @@ I used ChatGPT to support my understanding of JavaScript Date objects, date comp
 AI also supported the comparison of alternative solutions, suggested code examples and assisted with debugging and test planning.
 
 I reviewed the suggestions and integrated them into the existing GearTrack structure, using manual and automated testing to evaluate the implemented functionality.
+
+## 8. GT-106 — Live Inventory Search and Debouncing
+
+**Files modified:** `index.html`, `css/components.css`, `js/app.js`, `cypress/e2e/app.cy.js`
+
+### 8.1 Problem Analysis
+
+The existing GearTrack application allowed users to filter equipment by category but did not provide functionality to search for individual equipment by name or ID.
+
+GT-106 required a live search input that updates the equipment list as the user types. The search must be case-insensitive and include a debounce delay of 250–300 milliseconds to reduce unnecessary filtering operations.
+
+The application must also display a message when no matching equipment is found.
+
+I also wanted to ensure that the search functionality worked together with the existing category filter and preserved the search query after checkout and return operations.
+
+### 8.2 Alternative Solutions
+
+**Alternative 1 — Search using a button**
+
+One possible solution was to provide a search input and a button that executes the search when clicked. This would avoid unnecessary filtering operations but would require additional user interaction and would not satisfy the live search requirement.
+
+**Alternative 2 — Immediate live search**
+
+Another solution was to use the `input` event to filter equipment after every keystroke. This would provide immediate feedback but could cause unnecessary filtering and DOM rendering operations when users type quickly.
+
+**Alternative 3 — Live search with debouncing**
+
+Another approach was to introduce a short delay before executing the search. Each new keystroke resets the timer, reducing unnecessary filtering operations while maintaining a responsive user experience.
+
+### 8.3 Research and Learning
+
+I explored the difference between the JavaScript `input` and `change` events to understand how user interactions can trigger live search functionality.
+
+I investigated how `includes()`, `trim()` and `toLowerCase()` could support partial and case-insensitive searching.
+
+I also explored callback functions, `setTimeout()` and `clearTimeout()` to understand how debouncing works and why it can improve application efficiency.
+
+### 8.4 Selected Solution and Justification
+
+I selected live search with a debounce delay of 300 milliseconds because it satisfies the ticket requirements and reduces unnecessary filtering and rendering operations.
+I decided to extend the existing `renderEquipmentList()` function rather than create a separate search function for filtering equipment.
+This approach reduces code duplication and allows category filtering and search filtering to work together.
+I also decided to implement a reusable `debounce()` helper to separate timer management from the search functionality.
+
+### 8.5 Implementation
+
+I added an accessible search input to `index.html` and styled it using the existing CSS variables.
+In `app.js`, I extended `renderEquipmentList()` to combine category and search filtering. I used `trim()`, `toLowerCase()` and `includes()` to support partial and case-insensitive searches by equipment name or ID.
+I created `initialiseEquipmentSearch()` to register an `input` event listener and implemented a reusable `debounce()` function using `setTimeout()` and `clearTimeout()` with a 300-millisecond delay.
+I also added a message for unmatched searches using `createElement()` and `textContent`, maintaining the secure rendering approach introduced in GT-103.
+
+Reusing the existing rendering function ensured that the search query remained unchanged after checkout and return operations.
+
+### 8.6 Testing and Error Simulation
+
+I carried out manual testing using the browser and prepared automated tests using Cypress.
+
+During manual testing, I verified the following:
+
+- Searching by equipment name displays the matching equipment. **Passed.**
+- Searching by equipment ID displays the matching equipment. **Passed.**
+- Searching using uppercase or lowercase letters produces the expected results. **Passed.**
+- Category and search filtering work together. **Passed.**
+- A message appears when no matching equipment is found. **Passed.**
+- Clearing the search restores the equipment within the selected category. **Passed.**
+- The search query remains unchanged after checkout. **Passed.**
+- The search query remains unchanged after returning equipment. **Passed.**
+- The search input can be accessed and used through keyboard navigation. **Passed.**
+
+For automated testing, I prepared two Cypress tests covering:
+
+- Searching by equipment name and ID, case-insensitive matching and debounce behaviour.
+- Combining category and search filtering, displaying the empty-state message and clearing the search input.
+
+I used `cy.clock()` and `cy.tick()` to control JavaScript timers and test the debounce delay.
+
+I reused the existing Cypress test environment on port `5501` and the shared `beforeEach()` function to prepare fresh sample data before each test.
+
+### 8.7 Problems Encountered and Fixes
+
+**Problem 1 — Search input did not update the equipment list**
+
+During development, the search input was displayed correctly, but typing did not update the equipment list.
+I investigated the code and discovered that `initialiseEquipmentSearch()` had been created but was not called inside `start()`.
+I resolved the problem by adding the missing function call. This allowed the input event listener to be registered when the application started.
+
+**Problem 2 — Difficulty observing the debounce delay**
+
+The 300-millisecond delay was difficult to observe visually because it was relatively short.
+To make the behaviour easier to verify, I explored temporarily increasing the delay to 3000 milliseconds before restoring the required value of 300 milliseconds.
+
+### 8.8 Critical Reflection and Learning Outcomes
+
+GT-106 improved my understanding of JavaScript event handling, callback functions, string methods and timer management.
+
+I learnt how debouncing can reduce unnecessary processing and how combining filtering conditions within an existing function can improve code reusability.
+
+A remaining limitation is that the application uses linear filtering across all equipment records. Although debouncing reduces the number of filtering operations, it does not reduce the complexity of each individual search. In future, indexed searching or server-side filtering could improve performance for significantly larger inventories.
+
+### 8.9 References
+
+- https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+- https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
+- https://docs.cypress.io/api/commands/clock
+- https://docs.cypress.io/api/commands/tick
+
+### 8.10 AI Use
+
+I used ChatGPT to support my understanding of live search functionality, string comparison methods, callback functions, debouncing and JavaScript timer management.
+
+AI also provided implementation examples, assisted with identifying the missing initialisation function call and supported the planning of manual and automated tests. I reviewed the suggestions and integrated them into the existing GearTrack application.
