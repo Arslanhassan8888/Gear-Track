@@ -81,6 +81,36 @@
     border-left-color: #e53e3e;
 }
 
+/* GT-105: Loan summary layout. */
+.loan-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* Style both summary counters. */
+.loan-summary p {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* Red summary when overdue loans exist. */
+#overdue-summary.overdue {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+/* Green summary when no overdue loans exist. */
+#overdue-summary.not-overdue {
+    background-color: #f0fdf4;
+    color: #166534;
+}
+
 .loan-card.overdue p {
     color: var(--danger-text);
 }

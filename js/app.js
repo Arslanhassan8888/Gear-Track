@@ -281,6 +281,15 @@ async function renderActiveLoans() {
   activeSummary.textContent = `Total Active Loans: ${activeCount}`;
   overdueSummary.textContent = `Total Overdue Loans: ${overdueCount}`;
 
+  // Update the overdue summary colour.
+  if (overdueCount > 0) {
+    overdueSummary.classList.remove("not-overdue");
+    overdueSummary.classList.add("overdue");
+  } else {
+    overdueSummary.classList.remove("overdue");
+    overdueSummary.classList.add("not-overdue");
+  }
+
   // Display a message when no active loans are found.
   if (activeLoans.length === 0) {
     const message = document.createElement("p");
