@@ -431,6 +431,14 @@ async function renderActiveLoans() {
 
     // Handle the equipment return.
     button.addEventListener("click", async () => {
+      // Ask for confirmation before returning equipment.
+      const confirmed = confirm(
+        `Are you sure you want to return ${heading.textContent}?`,
+      );
+
+      if (!confirmed) {
+        return;
+      }
       try {
         await dataService.returnLoan(loan.id);
 
