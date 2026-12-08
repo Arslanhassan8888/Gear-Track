@@ -815,11 +815,7 @@ No additional Cypress tests were implemented for these independent improvements.
 ### 9.9 References
 
 https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
-
 https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
-
 https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
-
 https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
-
 https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
