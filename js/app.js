@@ -264,6 +264,23 @@ async function renderActiveLoans() {
     return loan.status === "active";
   });
 
+  // Filter the active loans to identify overdue records.
+  const overdueLoans = activeLoans.filter((loan) => {
+    return isOverdue(loan.dueDate);
+  });
+
+  // Calculate the loan totals.
+  const activeCount = activeLoans.length;
+  const overdueCount = overdueLoans.length;
+
+  // Retrieve the summary elements.
+  const activeSummary = document.getElementById("active-summary");
+  const overdueSummary = document.getElementById("overdue-summary");
+
+  // Update the loan summary counters.
+  activeSummary.textContent = `Total Active Loans: ${activeCount}`;
+  overdueSummary.textContent = `Total Overdue Loans: ${overdueCount}`;
+
   // Display a message when no active loans are found.
   if (activeLoans.length === 0) {
     const message = document.createElement("p");

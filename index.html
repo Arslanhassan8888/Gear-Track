@@ -23,10 +23,17 @@
                 </select>
                 <ul id="equipment-list" class="item-list"></ul>
             </section>
+
             <section class="panel">
                 <h2>Active Loans</h2>
+                <!-- Display the active and overdue loan totals. -->
+                <section class="loan-summary" aria-label="Loan summary" aria-live="polite">
+                    <p id="active-summary">Total Active Loans: 0</p>
+                    <p id="overdue-summary">Total Overdue Loans: 0</p>
+                </section>
                 <div id="active-loans-list" class="item-list"></div>
             </section>
+            
             <!-- Checkout form modal -->
             <dialog id="checkout-dialog">
                 <h2>Checkout Equipment</h2>
