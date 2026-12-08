@@ -326,4 +326,58 @@ it("updates the loan summary after returning an overdue loan", () => {
 });
 
 });
+
+
+describe("GT-106: Live Inventory Search", () => {
+  it("searches equipment by name and ID with debouncing", () => {
+    cy.clock(0, ["setTimeout", "clearTimeout"]);
+
+    // Search by name using uppercase letters.
+    cy.get("#equipment-search").type("CANON");
+
+    // Verify that filtering has not happened immediately.
+    cy.get(".equipment-card").should("have.length", 4);
+
+    // Advance the timer by 300 milliseconds.
+    cy.tick(300);
+
+    cy.get(".equipment-card")
+      .should("have.length", 1)
+      .and("contain.text", "Canon EOS R6");
+
+    // Search by equipment ID using lowercase letters.
+    cy.get("#equipment-search").clear().type("eq-103");
+
+    cy.tick(300);
+
+    cy.get(".equipment-card")
+      .should("have.length", 1)
+      .and("contain.text", "Manfrotto Tripod");
+  });
+
+  it("combines category and search filters and handles empty results", () => {
+    // Select the Cameras category.
+    cy.get("#category-filter").select("Cameras");
+    cy.get(".equipment-card").should("have.length", 2);
+
+    // Search for equipment outside the selected category.
+    cy.get("#equipment-search").type("tripod");
+
+    cy.get(".equipment-card").should("not.exist");
+
+    cy.get(".search-message")
+      .should("be.visible")
+      .and("have.text", "No equipment matching your search.");
+
+    // Clear the search while keeping the selected category.
+    cy.get("#equipment-search").clear();
+
+    cy.get(".equipment-card").should("have.length", 2);
+    cy.get(".search-message").should("not.exist");
+
+    // Restore the complete equipment list.
+    cy.get("#category-filter").select("all");
+    cy.get(".equipment-card").should("have.length", 4);
+  });
+});
 });
