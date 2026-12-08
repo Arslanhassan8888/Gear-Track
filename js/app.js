@@ -283,12 +283,20 @@ async function renderActiveLoans() {
     card.classList.add("loan-card");
     card.dataset.loanId = loan.id;
 
-    // Apply a CSS class based on the loan's due date.
+    // Create a text indicator for the loan status.
+    const loanStatus = document.createElement("p");
+    const statusLabel = document.createElement("strong");
+
+    // Apply the appropriate CSS class and status text.
     if (isOverdue(loan.dueDate)) {
       card.classList.add("overdue");
+      statusLabel.textContent = "Status: Overdue";
     } else {
       card.classList.add("not-overdue");
+      statusLabel.textContent = "Status: Not overdue";
     }
+
+    loanStatus.append(statusLabel);
 
     // Create the equipment heading.
     const heading = document.createElement("h4");
@@ -322,7 +330,7 @@ async function renderActiveLoans() {
     dueDate.append(dueDateLabel, ` ${formattedDate}`);
 
     // Add the details to the loan card.
-    card.append(heading, borrower, email,dueDate);
+    card.append(heading, borrower, email, dueDate, loanStatus);
 
     // Create the Mark Returned button.
     const button = document.createElement("button");
