@@ -1,4 +1,3 @@
-
 /**
  * Application entry point for rendering equipment and loan data.
  * @module app
@@ -18,6 +17,7 @@ function start() {
   renderEquipmentList();
   renderActiveLoans();
   initialiseCheckoutModal();
+  initialiseEquipmentSearch();
 }
 
 /**
@@ -49,7 +49,9 @@ function initialiseCheckoutModal() {
 
     const equipmentId = dialog.dataset.equipmentId;
     const borrowerName = document.getElementById("borrower-name").value.trim();
-    const borrowerEmail = document.getElementById("borrower-email").value.trim();
+    const borrowerEmail = document
+      .getElementById("borrower-email")
+      .value.trim();
     const dueDate = document.getElementById("return-date").value;
 
     // Check that an equipment item has been selected.
@@ -148,6 +150,21 @@ async function initialiseCategoryFilter() {
 }
 
 /**
+ * Initialises the live equipment search.
+ *
+ * @returns {void}
+ */
+function initialiseEquipmentSearch() {
+  const searchInput = document.getElementById("equipment-search");
+  const categoryFilter = document.getElementById("category-filter");
+
+  // Update the equipment list when the user types.
+  searchInput.addEventListener("input", () => {
+    renderEquipmentList(categoryFilter.value);
+  });
+}
+
+/**
  * Renders the equipment list safely on the webpage.
  *
  * Retrieves equipment records asynchronously through dataService.
@@ -166,11 +183,21 @@ async function renderEquipmentList(selectedCategory = "all") {
   // Retrieve the equipment records from the data service.
   const items = await dataService.getEquipment();
 
-  // Filter equipment by the selected category.
-  const filteredItems = items.filter((item) => {
-    return selectedCategory === "all" || item.category === selectedCategory;
-  });
+  // Retrieve and normalise the search input.
+  const searchInput = document.getElementById("equipment-search");
+  const searchQuery = searchInput.value.trim().toLowerCase();
 
+  // Filter equipment by category and search query.
+  const filteredItems = items.filter((item) => {
+    const matchesCategory =
+      selectedCategory === "all" || item.category === selectedCategory;
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(searchQuery) ||
+      item.id.toLowerCase().includes(searchQuery);
+
+    return matchesCategory && matchesSearch;
+  });
   // Create a new HTML card for each filtered equipment record.
   const cards = filteredItems.map((item) => {
     // Create a list item to represent an equipment card.
