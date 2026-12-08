@@ -539,3 +539,134 @@ A remaining limitation is that loan and equipment records are saved separately i
 I used ChatGPT to support my understanding of loan status management, JavaScript array methods, asynchronous operations, defensive programming and accessibility.
 
 AI also provided implementation examples, assisted with debugging the Cypress test structure and supported the planning of manual and automated tests. I reviewed the suggestions and integrated them into the existing GearTrack application.
+
+## 7. GT-105 — Overdue Loan Highlighting
+
+**Files modified:** `index.html`, `js/app.js`, `css/components.css`, `cypress/e2e/app.cy.js`
+
+### 7.1 Problem Analysis
+
+The existing GearTrack application displayed active loans but did not distinguish between overdue and non-overdue loans.
+
+GT-105 required the application to compare each loan's return date with the current date, highlight overdue loans and display the total number of overdue loans.
+
+I also identified an opportunity to improve the readability of loan cards and provide additional information through dynamic summary counters.
+
+### 7.2 Alternative Solutions
+
+**Alternative 1 — String comparison**
+
+One possible solution was to compare dates directly as strings using the YYYY-MM-DD format. This approach would be simple and require less code. However, it depends on dates being stored in a consistent format.
+
+**Alternative 2 — JavaScript Date objects**
+
+Another solution was to convert the return date and current date into JavaScript Date objects before comparing them. This approach provides greater flexibility when working with dates and allows the time to be normalised before comparison.
+
+**Alternative 3 — Store an overdue status**
+
+Another approach would be to store an additional overdue status in `localStorage`. However, this would introduce unnecessary data duplication because the overdue status can be calculated from the existing return date. It would also require additional operations to keep the stored status updated.
+
+### 7.3 Research and Learning
+
+I explored JavaScript Date objects and the `setHours()` method to understand how dates could be compared without considering the current time.
+I investigated the difference between storing dates in a standard format and displaying them in a format familiar to UK users.
+I also explored `classList.add()` and `classList.remove()` to understand how CSS classes could be updated dynamically.
+I reviewed accessibility guidelines concerning the use of colour and explored how text indicators could provide additional information to users.
+
+### 7.4 Selected Solution and Justification
+
+I selected the JavaScript Date object approach because it provides a clear and flexible method of comparing dates.
+I decided to create a reusable `isOverdue()` function to separate the date comparison logic from the rendering process and reduce code duplication.
+Both dates are compared at midnight in local time. This ensures that loans due today are not incorrectly classified as overdue.
+I decided to calculate the overdue status dynamically rather than store additional information in `localStorage`.
+This approach maintains the existing data structure and avoids unnecessary modifications to `dataService.js`.
+
+### 7.5 Implementation
+
+I first created the `isOverdue()` helper function inside `app.js` and documented its purpose, parameter and return value using JSDoc.
+The function retrieves the current date, resets its time to midnight using `setHours()` and converts the loan's return date into a local Date object.
+I then modified `renderActiveLoans()` to apply the `overdue` or `not-overdue` CSS class according to the result of the date comparison.
+I reused the existing red highlighting and introduced green highlighting for non-overdue loans.
+To improve accessibility, I added text indicators displaying either Status: Overdue or Status: Not overdue. This ensures that users do not need to rely entirely on colour to understand the loan status.
+I also improved the readability of loan cards by displaying borrower names and email addresses separately and converting the displayed return date into British date format.
+As an additional improvement, I introduced two dynamic summary counters:
+
+- Total Active Loans.
+- Total Overdue Loans.
+
+I used `filter()` to identify overdue active loans and the `length` property to calculate both totals.
+I created a semantic `section` element in `index.html` to contain the summary counters and used `aria-live="polite"` to support accessible announcements when the values change.
+I used Flexbox in `components.css` to display the counters alongside each other while allowing them to wrap on smaller screens.
+Finally, I implemented dynamic colour changes for the overdue counter. The counter is highlighted in red when overdue loans exist and green when there are no overdue loans.
+
+### 7.6 Testing and Error Simulation
+
+I carried out manual testing using the browser and automated testing using Cypress.
+
+During manual testing, I verified the following:
+
+- Loans with past return dates are highlighted in red. **Passed.**
+- Loans due today are not classified as overdue. **Passed.**
+- Loans with future return dates are highlighted in green. **Passed.**
+- Active and overdue loan counters display the correct totals. **Passed.**
+- Returning overdue equipment updates both counters. **Passed.**
+- Returning all equipment resets both counters to zero. **Passed.**
+- Loan information remains available after refreshing the browser. **Passed.**
+- Return dates are displayed in British date format. **Passed.**
+- Summary counters adapt to smaller screen sizes. **Passed.**
+
+I used Chrome DevTools to modify loan return dates in `localStorage` and simulate different overdue conditions without changing the application source code.
+
+For automated testing, I implemented three Cypress tests covering:
+
+- Overdue highlighting and the boundary condition for loans due today.
+- Correct summary totals when overdue and non-overdue loans exist together.
+- Automatic updates to the counters and highlighting after returning overdue equipment.
+
+I used `cy.clock()` to simulate a fixed current date, making date-related tests predictable and repeatable.
+
+I reused the existing Cypress test environment on port `5501` and the shared `beforeEach()` function to prepare fresh sample data before each test.
+
+### 7.7 Problems Encountered and Fixes
+
+**Problem 1 — Accessing the date comparison function**
+
+During manual testing, I attempted to call `isOverdue()` directly from the browser console. However, this produced a ReferenceError because the function was defined inside an ES module and was not globally accessible.
+
+I resolved this by modifying sample loan dates through Chrome DevTools and checking the resulting behaviour in the user interface.
+
+**Problem 2 — Incorrect Cypress test structure**
+
+During automated testing, Cypress could not locate the active loan card because the GT-105 test group had been placed outside the main GearTrack `describe()` block.
+
+I corrected the test structure so that the GT-105 tests could access the shared `beforeEach()` function.
+
+I also identified and corrected a missing closing bracket after extending the automated tests.
+
+### 7.8 Critical Reflection and Learning Outcomes
+
+GT-105 improved my understanding of JavaScript Date objects, date comparison, boundary testing and dynamic CSS class management.
+
+Calculating the overdue status dynamically avoided unnecessary data duplication, while the additional counters improved the usability of the application.
+
+I also improved accessibility by combining colour highlighting with descriptive text indicators.
+
+A remaining limitation is that overdue statuses are recalculated when the loan list is rendered. In future, automatic date checking could allow the interface to update when the current date changes without requiring another user interaction.
+
+### 7.9 References
+
+- https://javascript.info/date
+- https://www.w3schools.com/js/js_date_methods.asp
+- https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+- https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live
+- https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+
+
+### 7.10 AI Use
+
+I used ChatGPT to support my understanding of JavaScript Date objects, date comparison, dynamic CSS classes, accessibility and boundary testing.
+
+AI also supported the comparison of alternative solutions, suggested code examples and assisted with debugging and test planning.
+
+I reviewed the suggestions and integrated them into the existing GearTrack structure, using manual and automated testing to evaluate the implemented functionality.
