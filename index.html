@@ -21,9 +21,11 @@
                 <select id="category-filter">
                     <option value="all">All categories</option>
                 </select>
+                <!-- Search equipment by name or ID. -->
+                <label for="equipment-search">Search equipment</label>
+                <input type="search" id="equipment-search" placeholder="Search by name or ID">
                 <ul id="equipment-list" class="item-list"></ul>
             </section>
-
             <section class="panel">
                 <h2>Active Loans</h2>
                 <!-- Display the active and overdue loan totals. -->
@@ -33,7 +35,6 @@
                 </section>
                 <div id="active-loans-list" class="item-list"></div>
             </section>
-            
             <!-- Checkout form modal -->
             <dialog id="checkout-dialog">
                 <h2>Checkout Equipment</h2>

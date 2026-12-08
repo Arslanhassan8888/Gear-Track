@@ -196,3 +196,19 @@
     gap: 10px;
     margin-top: 12px;
 }
+
+/* Equipment search input */
+#equipment-search {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font: inherit;
+}
+label[for="equipment-search"] {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
