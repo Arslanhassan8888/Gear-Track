@@ -213,5 +213,117 @@ describe("GearTrack Tests", () => {
       cy.get(".status-loaned").should("not.exist");
     });
   });
+
+
+/*
+ * GT-105 - OVERDUE LOAN TESTS
+ */
+describe("GT-105: Overdue Loan Highlighting", () => {
+// Test 1: Check overdue highlighting and the due-today boundary.
+it("highlights overdue loans and handles loans due today", () => {
+  // Set a fixed date after the existing loan's due date.
+  cy.clock(new Date(2036, 7, 16, 12).getTime(), ["Date"]);
+
+  // Reload the application using the fixed date.
+  cy.reload();
+
+  // Check that the active loan has the overdue class.
+  cy.get(".loan-card")
+    .should("have.class", "overdue")
+    .and("not.have.class", "not-overdue");
+
+  // Check that the overdue status is displayed.
+  cy.get(".loan-card").should("contain.text", "Status: Overdue");
+
+  // Change the loan's due date to today's fixed date.
+  cy.window().then((win) => {
+    const loans = JSON.parse(win.localStorage.getItem("geartrack_loans"));
+
+    loans[0].dueDate = "2036-08-16";
+
+    win.localStorage.setItem("geartrack_loans", JSON.stringify(loans));
+  });
+
+  // Reload the application with the updated due date.
+  cy.reload();
+
+  // Check that a loan due today is not overdue.
+  cy.get(".loan-card")
+    .should("have.class", "not-overdue")
+    .and("not.have.class", "overdue");
+
+  cy.get(".loan-card").should("contain.text", "Status: Not overdue");
 });
 
+// Test 2: Check that the loan summary counters are correct.
+it("displays the correct active and overdue loan totals", () => {
+  // Set a fixed date to make the existing loan overdue.
+  cy.clock(new Date(2036, 7, 16, 12).getTime(), ["Date"]);
+  cy.reload();
+
+  // Check the initial loan totals.
+  cy.get("#active-summary").should("have.text", "Total Active Loans: 1");
+  cy.get("#overdue-summary").should("have.text", "Total Overdue Loans: 1");
+
+  // Create a new loan with a future return date.
+  cy.get(".status-available .btn").first().click();
+
+  cy.get("#borrower-name").type("Test Student");
+  cy.get("#borrower-email").type("test@example.com");
+  cy.get("#return-date").type("2036-12-20");
+
+  cy.get('#checkout-form button[type="submit"]').click();
+
+  // Check that both active loans are displayed.
+  cy.get(".loan-card").should("have.length", 2);
+
+  // Check that one loan is overdue and one is not.
+  cy.get(".loan-card.overdue").should("have.length", 1);
+  cy.get(".loan-card.not-overdue").should("have.length", 1);
+
+  // Check that the non-overdue status is displayed.
+  cy.get(".loan-card.not-overdue")
+    .should("contain.text", "Status: Not overdue");
+
+  // Check that the summary counters have updated correctly.
+  cy.get("#active-summary").should("have.text", "Total Active Loans: 2");
+  cy.get("#overdue-summary").should("have.text", "Total Overdue Loans: 1");
+
+  // Check that the overdue summary has the correct CSS class.
+  cy.get("#overdue-summary").should("have.class", "overdue");
+});
+
+// Test 3: Check that returning an overdue loan updates the summary.
+it("updates the loan summary after returning an overdue loan", () => {
+  // Set a fixed date to make the existing loan overdue.
+  cy.clock(new Date(2036, 7, 16, 12).getTime(), ["Date"]);
+  cy.reload();
+
+  // Check the initial loan counters.
+  cy.get("#active-summary").should("have.text", "Total Active Loans: 1");
+  cy.get("#overdue-summary").should("have.text", "Total Overdue Loans: 1");
+
+  // Check that the overdue summary has the red status class.
+  cy.get("#overdue-summary").should("have.class", "overdue");
+
+  // Return the overdue equipment.
+  cy.get(".loan-card.overdue").find("button").click();
+
+  // Check that the returned loan is removed.
+  cy.get(".loan-card").should("not.exist");
+
+  // Check that both counters have updated.
+  cy.get("#active-summary").should("have.text", "Total Active Loans: 0");
+  cy.get("#overdue-summary").should("have.text", "Total Overdue Loans: 0");
+
+  // Check that the overdue summary changes to the green status class.
+  cy.get("#overdue-summary")
+    .should("have.class", "not-overdue")
+    .and("not.have.class", "overdue");
+
+  // Check that the empty loan message is displayed.
+  cy.get("#active-loans-list").should("contain.text", "No active loans.");
+});
+
+});
+});
