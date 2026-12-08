@@ -142,17 +142,6 @@ I improved my knowledge of DOM methods, arrow functions and array methods such a
 
 Although the new approach improved security in the tested cases, it made the functions longer and more complex. In the future, I could improve code organisation by separating card creation into smaller functions and using automated tests to check security more efficiently.
 
-### 3.9 AI Use 
-
-I used ChatGPT as a learning and development support tool for:
-
-- Understanding the problem:To learn about XSS vulnerabilities and the risks of using `innerHTML`.
-- Researching alternatives: To compare HTML escaping, native DOM methods and sanitisation libraries.
-- Learning JavaScript: To understand arrow functions, parameters, `return`, `map()`, `find()` and `async/await`.
-- Understanding DOM manipulation: To learn how `createElement()`, `textContent`, `append()`, `replaceChildren()` and `dataset` work.
-- Implementation support: To understand how to improve rendering security while preserving the existing functionality and styling.
-
-
 
 ## 4. GT-102 — Equipment Category Filtering
 
@@ -277,17 +266,6 @@ The problems encountered helped me understand the importance of variable initial
 Exploring Jest and Cypress also improved my understanding of automated testing. I learnt that selecting a testing tool should depend on the application structure and testing requirements rather than using multiple tools unnecessarily.
 
 Although the completed feature works correctly, the dropdown categories are generated when the application starts. In future, I could improve this behaviour to handle changes to equipment categories while the page remains open.
-
-### 4.9 AI Use
-
-I used ChatGPT as a learning and development support tool for:
-
-- Understanding JavaScript: Learning about arrow functions, `map()`, `filter()`, `forEach()`, `Set` and spread syntax.
-- Researching alternatives: Comparing different filtering approaches and their advantages and disadvantages.
-- DOM manipulation: Understanding dropdown creation, event handling and updating equipment cards.
-- Implementation support: Reviewing suggested code, understanding its logic and integrating changes into the existing application.
-- Debugging: Investigating `ReferenceError` messages, disappearing cards and duplicated category options.
-- Automated testing: Learning about Jest and Cypress, understanding testing commands and investigating configuration problems.
 
 
 ## 5. GT-101 — Checkout Form Modal
@@ -414,11 +392,6 @@ Overall, I met the GT-101 acceptance criteria while improving my understanding o
 - https://design.dev/guides/flexbox/
 - https://docs.cypress.io/app/core-concepts/test-isolation?
 
-### 5.10 AI Use
-
-I used ChatGPT to support my understanding of HTML dialog elements, JavaScript event handling, asynchronous operations, validation, error handling and CSS layout techniques and Cypress isolation test using a different port.
-
-AI also supported the exploration of alternative implementations, suggested code examples and assisted with debugging and test planning. I reviewed the suggestions, adapted them to the existing GearTrack structure and verified the functionality through manual and automated testing.
 
 
 ## 6. GT-104 — Return Equipment Flow
@@ -533,12 +506,6 @@ A remaining limitation is that loan and equipment records are saved separately i
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
 - https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label
-
-### 6.10 AI Use
-
-I used ChatGPT to support my understanding of loan status management, JavaScript array methods, asynchronous operations, defensive programming and accessibility.
-
-AI also provided implementation examples, assisted with debugging the Cypress test structure and supported the planning of manual and automated tests. I reviewed the suggestions and integrated them into the existing GearTrack application.
 
 ## 7. GT-105 — Overdue Loan Highlighting
 
@@ -663,14 +630,6 @@ A remaining limitation is that overdue statuses are recalculated when the loan l
 - https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 
 
-### 7.10 AI Use
-
-I used ChatGPT to support my understanding of JavaScript Date objects, date comparison, dynamic CSS classes, accessibility and boundary testing.
-
-AI also supported the comparison of alternative solutions, suggested code examples and assisted with debugging and test planning.
-
-I reviewed the suggestions and integrated them into the existing GearTrack structure, using manual and automated testing to evaluate the implemented functionality.
-
 ## 8. GT-106 — Live Inventory Search and Debouncing
 
 **Files modified:** `index.html`, `css/components.css`, `js/app.js`, `cypress/e2e/app.cy.js`
@@ -779,8 +738,88 @@ A remaining limitation is that the application uses linear filtering across all 
 - https://docs.cypress.io/api/commands/clock
 - https://docs.cypress.io/api/commands/tick
 
-### 8.10 AI Use
 
-I used ChatGPT to support my understanding of live search functionality, string comparison methods, callback functions, debouncing and JavaScript timer management.
+## 9. Independent Improvements — Return Confirmation and Success Notifications
 
-AI also provided implementation examples, assisted with identifying the missing initialisation function call and supported the planning of manual and automated tests. I reviewed the suggestions and integrated them into the existing GearTrack application.
+**Files modified:** `index.html`, `js/app.js`, `css/components.css`
+
+### 9.1 Problem Analysis
+
+The existing return functionality allowed users to return equipment immediately after clicking the Mark Returned button. This could result in accidental returns.
+
+Additionally, the application did not provide a clear success message after completing a checkout or return. Users had to check the equipment and active loan lists to confirm whether the operation was successful.
+
+I identified these issues as opportunities to improve usability and provide clearer feedback to users.
+
+### 9.2 Alternative Solutions
+
+**Alternative 1 — Custom confirmation modal**
+
+A custom HTML dialog could provide confirmation before returning equipment. This would offer greater control over its appearance but require additional HTML, CSS and JavaScript.
+
+**Alternative 2 — Native browser confirmation**
+
+The JavaScript `confirm()` method provides a simple confirmation dialog without requiring additional interface components.
+
+**Alternative 3 — Permanent success messages**
+
+A permanent notification could inform users about successful operations. However, outdated messages could remain visible and cause confusion.
+
+**Alternative 4 — Temporary success notifications**
+
+A temporary notification could provide immediate feedback and automatically disappear after a specified time, keeping the interface clean.
+
+### 9.3 Research and Learning
+
+I explored the JavaScript `confirm()` method and how its Boolean return value can control whether an operation continues.
+
+I also explored `setTimeout()` and `clearTimeout()` to manage temporary notifications and prevent previous timers from interfering with new messages.
+
+The `scrollIntoView()` method was used to bring the notification area into view after successful operations.
+
+### 9.4 Selected Solution and Justification
+
+I selected the native browser confirmation because it provides a simple solution for preventing accidental returns without introducing unnecessary complexity.
+
+I selected temporary success notifications that remain visible for five seconds. A reusable notification function was introduced to avoid duplicating timer management across checkout and return operations.
+
+Automatic scrolling was also introduced to ensure that users can see the notification even when completing an operation further down the page.
+
+### 9.5 Implementation
+
+A confirmation dialog was added to the Mark Returned event listener. The dialog includes the equipment name so users can identify the item they are returning.
+A guard clause prevents the return operation from continuing when the user selects Cancel.
+A reusable `showSuccessNotification()` function was created to display success messages using `textContent`. The function cancels any previous notification timer before displaying a new message and automatically clears it after five seconds.
+A semantic `header` element was introduced to position the notification beside the Available Equipment heading. The notification uses `role="status"` and `aria-live="polite"` to support assistive technologies.
+CSS Flexbox was used to position the heading and notification, while flexible wrapping supports smaller screens.
+Finally, `scrollIntoView()` was added after successful checkout and return operations to bring the notification into view.
+
+### 9.6 Testing and Error Simulation
+
+The improvements were tested manually using Chrome and Live Server.
+
+The manual testing covered:
+
+- Displaying the return confirmation dialog.
+- Cancelling an equipment return.
+- Confirming an equipment return.
+- Displaying a success notification after checkout.
+- Displaying a success notification after return.
+- Automatically scrolling to the Available Equipment heading.
+- Automatically removing notifications after five seconds.
+- Checking that existing checkout and return functionality continued to work.
+
+No additional Cypress tests were implemented for these independent improvements.
+
+
+### 9.9 References
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
+
+https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
+
+https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView
+
+https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/status_role
