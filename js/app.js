@@ -480,6 +480,15 @@ async function renderActiveLoans() {
         // Refresh both lists without reloading.
         await renderEquipmentList(categoryFilter.value);
         await renderActiveLoans();
+
+        // Display a successful return notification.
+        showSuccessNotification("Equipment returned successfully.");
+
+        // Scroll back to the equipment heading.
+        document.querySelector(".equipment-header").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       } catch (error) {
         alert(error.message);
       }
