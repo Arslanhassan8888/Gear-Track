@@ -366,6 +366,28 @@ async function getActiveLoanExportData() {
 }
 
 /**
+ * Escapes CSV values and reduces the risk of formula injection.
+ *
+ * @param {string} value - The value to prepare for CSV export.
+ * @returns {string} The escaped CSV value.
+ */
+function escapeCsvValue(value) {
+  // Convert the value to a string.
+  let text = String(value ?? "");
+
+  // Prevent spreadsheet applications from interpreting text as formulas.
+  if (/^[\s]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) {
+    text = "'" + text;
+  }
+
+  // Escape existing double quotation marks.
+  text = text.replaceAll('"', '""');
+
+  // Enclose the complete value in double quotation marks.
+  return `"${text}"`;
+}
+
+/**
  * Renders the active loan cards using safe DOM methods.
  *
  * Retrieves loan and equipment records from dataService.
