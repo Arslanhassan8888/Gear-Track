@@ -1,3 +1,4 @@
+
 /**
  * Application entry point for rendering equipment and loan data.
  * @module app
@@ -9,6 +10,8 @@ window.addEventListener("DOMContentLoaded", start);
 
 /**
  * Initialises the application and displays equipment and loans.
+ *
+ * @returns {void}
  */
 function start() {
   initialiseCategoryFilter();
@@ -25,7 +28,6 @@ function start() {
  *
  * @returns {void}
  */
-
 function initialiseCheckoutModal() {
   const dialog = document.getElementById("checkout-dialog");
   const cancelButton = document.getElementById("cancel-checkout");
@@ -47,9 +49,7 @@ function initialiseCheckoutModal() {
 
     const equipmentId = dialog.dataset.equipmentId;
     const borrowerName = document.getElementById("borrower-name").value.trim();
-    const borrowerEmail = document
-      .getElementById("borrower-email")
-      .value.trim();
+    const borrowerEmail = document.getElementById("borrower-email").value.trim();
     const dueDate = document.getElementById("return-date").value;
 
     // Check that an equipment item has been selected.
@@ -72,7 +72,7 @@ function initialiseCheckoutModal() {
       today.getDate(),
     );
 
-    // Check that the return date is in the future.
+    // Convert the selected return date to a local date at midnight.
     const selectedDate = new Date(`${dueDate}T00:00:00`);
 
     // Check that the return date is valid and in the future.
@@ -112,6 +112,7 @@ function initialiseCheckoutModal() {
     await renderActiveLoans();
   });
 }
+
 /**
  * Initialises the category dropdown and its change event.
  *
@@ -120,7 +121,6 @@ function initialiseCheckoutModal() {
  *
  * @returns {Promise<void>} Resolves when the dropdown is ready.
  */
-
 async function initialiseCategoryFilter() {
   const categoryFilter = document.getElementById("category-filter");
 
@@ -156,10 +156,9 @@ async function initialiseCategoryFilter() {
  *
  * Displays Checkout buttons only for available equipment.
  *
- * @param {string} selectedCategory - Category to display, or "all".
+ * @param {string} [selectedCategory="all"] - Category to display, or "all".
  * @returns {Promise<void>} Resolves when the list has been rendered.
  */
-
 async function renderEquipmentList(selectedCategory = "all") {
   // Find the HTML element where the equipment cards will be displayed.
   const container = document.getElementById("equipment-list");
@@ -211,6 +210,7 @@ async function renderEquipmentList(selectedCategory = "all") {
       // Open the checkout modal for the selected equipment.
       button.addEventListener("click", () => {
         const dialog = document.getElementById("checkout-dialog");
+
         // Store the equipment ID in the dialog's dataset for later use.
         dialog.dataset.equipmentId = item.id;
         dialog.showModal();
@@ -226,10 +226,14 @@ async function renderEquipmentList(selectedCategory = "all") {
   // Replace the previous cards with the filtered cards.
   container.replaceChildren(...cards);
 }
+
 /**
- * Checks whether a loan is overdue.
+ * Checks whether a loan is overdue by comparing its return date
+ * with today's date in local time.
  *
- * @param {string} dueDate - The loan return date.
+ * Loans due today are not considered overdue.
+ *
+ * @param {string} dueDate - The return date in YYYY-MM-DD format.
  * @returns {boolean} True if the due date is before today.
  */
 function isOverdue(dueDate) {
@@ -247,12 +251,15 @@ function isOverdue(dueDate) {
  * Renders the active loan cards using safe DOM methods.
  *
  * Retrieves loan and equipment records from dataService.
- * Displays only active loans without interpreting dynamic
- * values as HTML.
+ * Displays only active loans and highlights overdue loans
+ * based on their return dates.
+ *
+ * Updates the active and overdue loan summary counters.
+ * Provides a return button for each active loan and refreshes
+ * both lists after a successful return.
  *
  * @returns {Promise<void>} Resolves when rendering is complete.
  */
-
 async function renderActiveLoans() {
   const container = document.getElementById("active-loans-list");
 
@@ -281,7 +288,8 @@ async function renderActiveLoans() {
   activeSummary.textContent = `Total Active Loans: ${activeCount}`;
   overdueSummary.textContent = `Total Overdue Loans: ${overdueCount}`;
 
-  // Update the overdue summary colour.
+  // Highlight the summary in red when overdue loans exist,
+  // or green when there are no overdue loans.
   if (overdueCount > 0) {
     overdueSummary.classList.remove("not-overdue");
     overdueSummary.classList.add("overdue");
@@ -328,7 +336,6 @@ async function renderActiveLoans() {
     const heading = document.createElement("h4");
     heading.textContent = item ? item.name : "Unknown Equipment";
 
-    // Create the borrower details.
     // Create the borrower name details.
     const borrower = document.createElement("p");
 
@@ -351,6 +358,7 @@ async function renderActiveLoans() {
     const dueDateLabel = document.createElement("strong");
     dueDateLabel.textContent = "Due Date: ";
 
+    // Convert the date from YYYY-MM-DD to British DD-MM-YYYY format.
     const formattedDate = loan.dueDate.split("-").reverse().join("-");
 
     dueDate.append(dueDateLabel, ` ${formattedDate}`);
