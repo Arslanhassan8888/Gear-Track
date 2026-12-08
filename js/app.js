@@ -216,6 +216,15 @@ async function renderEquipmentList(selectedCategory = "all") {
 
     return matchesCategory && matchesSearch;
   });
+  // Display a message when no matching equipment is found.
+  if (filteredItems.length === 0) {
+    const message = document.createElement("li");
+    message.textContent = "No equipment matching your search.";
+    message.classList.add("search-message");
+
+    container.replaceChildren(message);
+    return;
+  }
   // Create a new HTML card for each filtered equipment record.
   const cards = filteredItems.map((item) => {
     // Create a list item to represent an equipment card.

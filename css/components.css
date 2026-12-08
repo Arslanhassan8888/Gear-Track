@@ -212,3 +212,12 @@ label[for="equipment-search"] {
     margin-top: 12px;
     margin-bottom: 6px;
 }
+
+/* GT-106: Empty search results message. */
+.search-message {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius);
+}
