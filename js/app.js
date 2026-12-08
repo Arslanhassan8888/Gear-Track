@@ -150,6 +150,21 @@ async function initialiseCategoryFilter() {
 }
 
 /**
+ * Delays a function until the user stops triggering it.
+ *
+ * @param {Function} callback - Function to execute.
+ * @param {number} delay - Waiting time in milliseconds.
+ * @returns {Function} The debounced function.
+ */
+function debounce(callback, delay) {
+  let timer;
+
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(callback, delay);
+  };
+}
+/**
  * Initialises the live equipment search.
  *
  * @returns {void}
@@ -159,9 +174,12 @@ function initialiseEquipmentSearch() {
   const categoryFilter = document.getElementById("category-filter");
 
   // Update the equipment list when the user types.
-  searchInput.addEventListener("input", () => {
-    renderEquipmentList(categoryFilter.value);
-  });
+  searchInput.addEventListener(
+    "input",
+    debounce(() => {
+      renderEquipmentList(categoryFilter.value);
+    }, 300),
+  );
 }
 
 /**
