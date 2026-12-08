@@ -41,6 +41,7 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
+
 }
 
 /**
@@ -331,6 +332,37 @@ function isOverdue(dueDate) {
   const returnDate = new Date(dueDate + "T00:00:00");
 
   return returnDate < today;
+}
+
+/**
+ * Retrieves active loans and prepares their details for CSV export.
+ *
+ * @returns {Promise<Array>} Active loan records with equipment names.
+ */
+async function getActiveLoanExportData() {
+  // Retrieve loan and equipment records.
+  const loans = await dataService.getLoans();
+  const equipment = await dataService.getEquipment();
+
+  // Select only active loans.
+  const activeLoans = loans.filter((loan) => {
+    return loan.status === "active";
+  });
+
+  // Prepare the required export fields.
+  const exportData = activeLoans.map((loan) => {
+    const item = equipment.find((e) => e.id === loan.equipmentId);
+
+    return {
+      loanId: loan.id,
+      equipmentName: item ? item.name : "Unknown Equipment",
+      borrowerName: loan.borrowerName,
+      borrowerEmail: loan.borrowerEmail,
+      dueDate: loan.dueDate,
+    };
+  });
+
+  return exportData;
 }
 
 /**
