@@ -221,3 +221,31 @@ label[for="equipment-search"] {
     border: 1px dashed var(--border-color);
     border-radius: var(--radius);
 }
+
+/* Equipment heading and success notification. */
+.equipment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.equipment-header h2 {
+    margin: 0;
+}
+
+/* Success notification styling. */
+#success-notification {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+#success-notification:not(:empty) {
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: var(--radius);
+    padding: 4px 8px;
+}

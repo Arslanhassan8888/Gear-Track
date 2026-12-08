@@ -5,7 +5,30 @@
 
 import { dataService } from "./dataService.js";
 
+let notificationTimer;
+
 window.addEventListener("DOMContentLoaded", start);
+
+/**
+ * Displays a success notification for four seconds.
+ *
+ * @param {string} message - The message to display.
+ * @returns {void}
+ */
+function showSuccessNotification(message) {
+  const notification = document.getElementById("success-notification");
+
+  // Cancel any previous notification timer.
+  clearTimeout(notificationTimer);
+
+  // Display the success message.
+  notification.textContent = message;
+
+  // Clear the message after four seconds.
+  notificationTimer = setTimeout(() => {
+    notification.textContent = "";
+  }, 5000);
+}
 
 /**
  * Initialises the application and displays equipment and loans.
@@ -112,6 +135,15 @@ function initialiseCheckoutModal() {
     // Refresh both lists without reloading.
     await renderEquipmentList(categoryFilter.value);
     await renderActiveLoans();
+
+    // Display a successful checkout notification.
+    showSuccessNotification("Equipment checked out successfully.");
+
+    // Scroll back to the equipment heading.
+    document.querySelector(".equipment-header").scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   });
 }
 
