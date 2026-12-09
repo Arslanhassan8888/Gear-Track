@@ -41,6 +41,11 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
+
+  // Temporarily test CSV content generation.
+  getActiveLoanExportData().then((data) => {
+    console.log(generateCsvContent(data));
+  });
 }
 
 /**
@@ -372,6 +377,39 @@ function escapeCsvValue(value) {
 
   // Enclose the complete value in double quotation marks.
   return `"${text}"`;
+}
+
+/**
+ * Converts active loan records into CSV content.
+ *
+ * @param {Array} exportData - Active loan records to export.
+ * @returns {string} The complete CSV content as a string.
+ */
+function generateCsvContent(exportData) {
+  // Define the CSV column headers.
+  const header = [
+    "Loan ID",
+    "Equipment Name",
+    "Borrower Name",
+    "Borrower Email",
+    "Due Date",
+  ];
+
+  // Convert each loan record into a CSV row.
+  const rows = exportData.map((loan) => {
+    const values = [
+      loan.loanId,
+      loan.equipmentName,
+      loan.borrowerName,
+      loan.borrowerEmail,
+      loan.dueDate,
+    ];
+
+    return values.map(escapeCsvValue).join(",");
+  });
+
+  // Combine the header and rows into a single CSV string.
+  return [header.join(","), ...rows].join("\n");
 }
 
 /**
