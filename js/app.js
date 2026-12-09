@@ -41,11 +41,7 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
-
-  // Temporarily test CSV content generation.
-  getActiveLoanExportData().then((data) => {
-    console.log(generateCsvContent(data));
-  });
+  
 }
 
 /**
@@ -411,6 +407,23 @@ function generateCsvContent(exportData) {
   // Combine the header and rows into a single CSV string.
   return [header.join(","), ...rows].join("\n");
 }
+
+/**
+ * Generates a CSV filename based on the current date and time.
+ * 
+ * @return {string} The Generated VSV filename
+ */
+
+function generateCsvFilename(){
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `geartrack-loans-${year}-${month}-${day}.csv`;
+}
+
 
 /**
  * Renders the active loan cards using safe DOM methods.
