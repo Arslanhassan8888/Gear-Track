@@ -41,7 +41,6 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
-
 }
 
 /**
@@ -90,24 +89,12 @@ function initialiseCheckoutModal() {
       return;
     }
 
-    // Get today's date in local time.
-    const today = new Date();
-    const localToday = new Date(
-      today.getFullYear(),
-      today.getMonth(),
-      today.getDate(),
-    );
-
     // Convert the selected return date to a local date at midnight.
     const selectedDate = new Date(`${dueDate}T00:00:00`);
 
-    // Check that the return date is valid and in the future.
-    if (
-      !dueDate ||
-      Number.isNaN(selectedDate.getTime()) ||
-      selectedDate <= localToday
-    ) {
-      alert("Please select a valid future return date.");
+    // Check that the return date is valid.
+    if (!dueDate || Number.isNaN(selectedDate.getTime())) {
+      alert("Please select a valid return date.");
       return;
     }
 
@@ -211,7 +198,7 @@ function initialiseEquipmentSearch() {
     "input",
     debounce(() => {
       renderEquipmentList(categoryFilter.value);
-    }, 300),
+    }, 2000),
   );
 }
 
