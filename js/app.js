@@ -426,6 +426,18 @@ function generateCsvFilename(){
 
 
 /**
+ * Creates a CSV file object from the generated CSV content.
+ *
+ * @param {string} csvContent - The CSV content to convert.
+ * @returns {Blob} The CSV file data.
+ */
+function createCsvBlob(csvContent) {
+  return new Blob([csvContent], {
+    type: "text/csv;charset=utf-8",
+  });
+}
+
+/**
  * Renders the active loan cards using safe DOM methods.
  *
  * Retrieves loan and equipment records from dataService.
