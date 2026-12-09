@@ -42,6 +42,8 @@ function start() {
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
   
+
+  
 }
 
 /**
@@ -424,6 +426,23 @@ function generateCsvFilename(){
   return `geartrack-loans-${year}-${month}-${day}.csv`;
 }
 
+/**
+ * Downloads the generated CSV content.
+ *
+ * @param {string} csvContent - The CSV content.
+ * @param {string} filename - The name of the file.
+ */
+function downloadCsvFile(csvContent, filename) {
+  const link = document.createElement("a");
+  const encodedContent = encodeURIComponent(csvContent);
+
+  link.href = "data:text/csv;charset=utf-8," + encodedContent;
+  link.download = filename;
+  link.click();
+}
+
+
+
 
 /**
  * Creates a CSV file object from the generated CSV content.
@@ -436,6 +455,9 @@ function createCsvBlob(csvContent) {
     type: "text/csv;charset=utf-8",
   });
 }
+
+
+
 
 /**
  * Renders the active loan cards using safe DOM methods.
