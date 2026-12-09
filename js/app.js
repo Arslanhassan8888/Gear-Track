@@ -41,9 +41,6 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
-  
-
-  
 }
 
 /**
@@ -343,9 +340,15 @@ async function getActiveLoanExportData() {
   const exportData = activeLoans.map((loan) => {
     const item = equipment.find((e) => e.id === loan.equipmentId);
 
+    let equipmentName = "Unknown Equipment";
+
+    if (item) {
+      equipmentName = item.name;
+    }
+
     return {
       loanId: loan.id,
-      equipmentName: item ? item.name : "Unknown Equipment",
+      equipmentName: equipmentName,
       borrowerName: loan.borrowerName,
       borrowerEmail: loan.borrowerEmail,
       dueDate: loan.dueDate,
@@ -365,15 +368,24 @@ function escapeCsvValue(value) {
   // Convert the value to a string.
   let text = String(value ?? "");
 
-  // Prevent spreadsheet applications from interpreting text as formulas.
-  if (/^[\s]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) {
+  // Identify characters that may start spreadsheet formulas.
+  const unsafeCharacters = ["=", "+", "-", "@"];
+  const firstCharacter = text.trimStart().charAt(0);
+
+  // Reduce the risk of formula injection.
+  if (
+    unsafeCharacters.includes(firstCharacter) ||
+    text.startsWith("\t") ||
+    text.startsWith("\r") ||
+    text.startsWith("\n")
+  ) {
     text = "'" + text;
   }
 
   // Escape existing double quotation marks.
   text = text.replaceAll('"', '""');
 
-  // Enclose the complete value in double quotation marks.
+  // Enclose the value in double quotation marks.
   return `"${text}"`;
 }
 
@@ -411,12 +423,12 @@ function generateCsvContent(exportData) {
 }
 
 /**
- * Generates a CSV filename based on the current date and time.
- * 
- * @return {string} The Generated VSV filename
+ * Generates a CSV filename based on the current date.
+ *
+ * @return {string} The generated CSV filename
  */
 
-function generateCsvFilename(){
+function generateCsvFilename() {
   const today = new Date();
 
   const year = today.getFullYear();
@@ -440,24 +452,6 @@ function downloadCsvFile(csvContent, filename) {
   link.download = filename;
   link.click();
 }
-
-
-
-
-/**
- * Creates a CSV file object from the generated CSV content.
- *
- * @param {string} csvContent - The CSV content to convert.
- * @returns {Blob} The CSV file data.
- */
-function createCsvBlob(csvContent) {
-  return new Blob([csvContent], {
-    type: "text/csv;charset=utf-8",
-  });
-}
-
-
-
 
 /**
  * Renders the active loan cards using safe DOM methods.
