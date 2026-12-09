@@ -41,6 +41,8 @@ function start() {
   renderActiveLoans();
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
+  initialiseCsvExport();
+  
 }
 
 /**
@@ -452,6 +454,32 @@ function downloadCsvFile(csvContent, filename) {
   link.download = filename;
   link.click();
 }
+
+/**
+ * Initialises the CVS export button and its click event.
+ * 
+ * @return {void}
+ * 
+ */
+
+function initialiseCsvExport(){
+  const exportButton = document.getElementById("export-csv");
+
+  exportButton.addEventListener("click", async () => {
+    try {
+      const exportData = await getActiveLoanExportData();
+      const csvContent = generateCsvContent(exportData);
+      const filename = generateCsvFilename();
+      downloadCsvFile(csvContent, filename);
+    } catch (error) {
+      alert("Error exporting CSV: " + error.message);
+    }     
+    
+  });
+}
+
+
+
 
 /**
  * Renders the active loan cards using safe DOM methods.
