@@ -42,7 +42,6 @@ function start() {
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
   initialiseCsvExport();
-
 }
 
 /**
@@ -259,6 +258,11 @@ async function renderEquipmentList(selectedCategory = "all") {
     const heading = document.createElement("h3");
     heading.textContent = item.name;
 
+    // Display the unique equipment identifier.
+    const equipmentId = document.createElement("p");
+    equipmentId.classList.add("equipment-id");
+    equipmentId.textContent = `Equipment ID: ${item.id}`;
+
     // Create and display the equipment category.
     const badge = document.createElement("span");
     badge.classList.add("badge");
@@ -275,7 +279,7 @@ async function renderEquipmentList(selectedCategory = "all") {
     paragraph.append(status);
 
     // Add the equipment details to the card.
-    card.append(heading, badge, paragraph);
+    card.append(heading, equipmentId, badge, paragraph);
 
     // Display the Checkout button only for available equipment.
     if (item.status === "available") {
@@ -457,12 +461,12 @@ function downloadCsvFile(csvContent, filename) {
 
 /**
  * Initialises the CVS export button and its click event.
- * 
+ *
  * @return {void}
- * 
+ *
  */
 
-function initialiseCsvExport(){
+function initialiseCsvExport() {
   const exportButton = document.getElementById("export-csv");
 
   exportButton.addEventListener("click", async () => {
@@ -473,13 +477,9 @@ function initialiseCsvExport(){
       downloadCsvFile(csvContent, filename);
     } catch (error) {
       alert("Error exporting CSV: " + error.message);
-    }     
-    
+    }
   });
 }
-
-
-
 
 /**
  * Renders the active loan cards using safe DOM methods.

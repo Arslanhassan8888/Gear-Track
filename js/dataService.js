@@ -40,7 +40,7 @@ const STORAGE_KEYS = {
  * @type {Equipment[]} - this will contain an array of Equipment objects
  */
 const initialEquipment = [
-  // Array of 4 objects, each representing a piece of equipment with its details
+  // Array of Equipment objects, each representing a piece of equipment with its details
   {
     id: "EQ-101",
     name: "Canon EOS R6",
@@ -58,6 +58,25 @@ const initialEquipment = [
     id: "EQ-104",
     name: 'MacBook Pro 16"',
     category: "Laptops",
+    status: "available",
+  },
+
+  {
+    id: "EQ-105",
+    name: "Nikon Z6 III",
+    category: "Cameras",
+    status: "available",
+  },
+  {
+    id: "EQ-106",
+    name: "Dell XPS 15",
+    category: "Laptops",
+    status: "available",
+  },
+  {
+    id: "EQ-107",
+    name: "Rode Wireless GO II",
+    category: "Accessories",
     status: "available",
   },
 ];

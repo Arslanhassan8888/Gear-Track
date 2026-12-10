@@ -1,24 +1,29 @@
-
 :root {
     --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --bg-color: #f4f6f8;
+
+    /* Main application colours. */
+    --bg-color: #f1f5f9;
     --card-bg: #ffffff;
-    --text-main: #2d3748;
-    --text-muted: #718096;
-    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
 
-    --primary: #3182ce;
-    --primary-hover: #2b6cb0;
-    --success-bg: #c6f6d5;
-    --success-text: #22543d;
-    --warning-bg: #feebc8;
-    --warning-text: #744210;
-    --danger-bg: #fed7d7;
-    --danger-text: #742a2a;
+    /* Interactive elements. */
+    --primary: #2563a6;
+    --primary-hover: #1e4f85;
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --radius: 8px;
+    /* Status colours. */
+    --success-bg: #f0fdf4;
+    --success-text: #166534;
+    --warning-bg: #fff7ed;
+    --warning-text: #9a3412;
+    --danger-bg: #fef2f2;
+    --danger-text: #991b1b;
+
+    /* Shared visual properties. */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --radius: 10px;
 }
 
 * {
@@ -37,15 +42,17 @@ body {
 
 .app-header {
     max-width: 1200px;
-    margin: 0 auto 24px auto;
-    padding: 16px 24px;
-    background-color: var(--card-bg);
+    margin: 0 auto 24px;
+    padding: 20px 24px;
+    background-color: #e2e8f0;
+    border: 1px solid var(--border-color);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
 }
 
 .app-header h1 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
     color: var(--text-main);
 }
 
@@ -53,13 +60,14 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+    align-items: start;
 }
 
 @media (min-width: 768px) {
     .dashboard {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -76,4 +84,27 @@ body {
     margin-bottom: 16px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--bg-color);
+}
+
+/* Reduce spacing on smaller screens. */
+@media (max-width: 767px) {
+    body {
+        padding: 12px;
+    }
+
+    .app-header {
+        padding: 16px;
+    }
+
+    .app-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .dashboard {
+        gap: 16px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
 }

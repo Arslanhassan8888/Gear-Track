@@ -1,267 +1,405 @@
 /* css/components.css - Component level styles */
 
-/* Item Lists */
+/* 1. Item Lists*/
+
+/* Arrange equipment and loan cards vertically. */
 .item-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-/* Equipment Cards */
+/* 2. Equipment Cards*/
+
+/* Style individual equipment cards. */
 .equipment-card {
-  padding: 14px 18px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-color);
-  background-color: #fafafa;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    background-color: #f8fafc;
+    transition: box-shadow 0.15s ease;
 }
 
+/* Provide subtle visual feedback when hovering. */
 .equipment-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-sm);
 }
 
+/* Equipment name. */
 .equipment-card h3 {
-  font-size: 1rem;
-  margin-bottom: 4px;
+    font-size: 1rem;
+    margin-bottom: 6px;
+    color: var(--text-main);
 }
 
+/* Equipment details and availability status. */
 .equipment-card p {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
 }
 
-/* Badges */
+/* Display the unique equipment identifier. */
+.equipment-card .equipment-id {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+/* 3. Category Badges */
+
+/* Display the equipment category. */
 .badge {
-  display: inline-block;
-  padding: 2px 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 12px;
-  background-color: #e2e8f0;
-  color: #4a5568;
-  margin-bottom: 8px;
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background-color: #e2e8f0;
+    color: #334155;
+    margin-bottom: 8px;
 }
 
-/* Status variants */
+/* 4. Equipment Status*/
+
+/* Green border for available equipment. */
 .status-available {
-  border-left: 4px solid #38a169;
+    border-left: 4px solid #15803d;
 }
 
+/* Orange border for loaned equipment. */
 .status-loaned {
-  border-left: 4px solid #dd6b20;
+    border-left: 4px solid #c2410c;
 }
 
-/* Loan Cards */
+/* 5. Active Loan Cards */
+
+/* Style individual active loan records. */
 .loan-card {
-  padding: 14px 18px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-color);
-  background-color: #ffffff;
-  border-left: 4px solid var(--primary);
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    border-left: 4px solid var(--primary);
 }
 
+/* Equipment name within loan cards. */
 .loan-card h3 {
-  font-size: 1rem;
-  color: var(--text-main);
-  margin-bottom: 6px;
+    font-size: 1rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
 }
 
+/* Borrower details and return dates. */
 .loan-card p {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  margin-bottom: 4px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
 }
 
-/* Overdue Loan Highlight (For GT-104) */
+/* 6. GT-105 - Overdue Loan Highlighting */
+
+/* Soft red background for overdue loans. */
 .loan-card.overdue {
-  background-color: var(--danger-bg);
-  border-color: #feb2b2;
-  border-left-color: #e53e3e;
+    background-color: var(--danger-bg);
+    border-color: #fca5a5;
+    border-left-color: #b91c1c;
 }
 
-/* GT-105: Loan summary layout. */
-.loan-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-/* Style both summary counters. */
-.loan-summary p {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  background-color: #e2e8f0;
-  color: #334155;
-}
-
-/* Red summary when overdue loans exist. */
-#overdue-summary.overdue {
-  background-color: var(--danger-bg);
-  color: var(--danger-text);
-}
-
-/* Green summary when no overdue loans exist. */
-#overdue-summary.not-overdue {
-  background-color: #f0fdf4;
-  color: #166534;
-}
-
+/* Improve text contrast within overdue cards. */
 .loan-card.overdue p {
-  color: var(--danger-text);
+    color: var(--danger-text);
 }
 
-/* Highlight loans that are not overdue. */
+/* Soft green background for non-overdue loans. */
 .loan-card.not-overdue {
-  background-color: #f0fdf4;
-  border-color: #86efac;
-  border-left: 4px solid #38a169;
+    background-color: var(--success-bg);
+    border-color: #86efac;
+    border-left-color: #15803d;
 }
 
-/* Buttons & Inputs (For GT-101) */
+/* Maintain readable text within non-overdue cards. */
+.loan-card.not-overdue p {
+    color: var(--success-text);
+}
+
+/* 7. GT-105 - Loan Summary Counters */
+
+/* Arrange counters using Flexbox. */
+.loan-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+/* Shared styling for summary counters. */
+.loan-summary p {
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* Red counter when overdue loans exist. */
+#overdue-summary.overdue {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+/* Green counter when no overdue loans exist. */
+#overdue-summary.not-overdue {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+/* 8. Buttons*/
+
+/* Shared button styling with a comfortable click area. */
 .btn {
-  display: inline-block;
-  padding: 8px 16px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: var(--primary);
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
+/* Provide visual feedback when hovering over buttons. */
 .btn:hover {
-  background-color: var(--primary-hover);
+    background-color: var(--primary-hover);
 }
 
+/* Secondary button used for cancellation. */
 .btn-secondary {
-  background-color: #718096;
+    background-color: #475569;
 }
 
+/* Secondary button hover state. */
 .btn-secondary:hover {
-  background-color: #4a5568;
+    background-color: #334155;
 }
 
-/* GT-101: Checkout Modal */
+/* 9. GT-102 - Category Filter */
+
+/* Style the category filter label. */
+label[for="category-filter"] {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* Style the category dropdown. */
+#category-filter {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 10. GT-106 - Equipment Search */
+
+/* Style the equipment search label. */
+label[for="equipment-search"] {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+/* Style the equipment search input. */
+#equipment-search {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font: inherit;
+}
+
+/* Maintain readable placeholder text. */
+#equipment-search::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+/* Display feedback when no equipment matches the search. */
+.search-message {
+    padding: 16px;
+    text-align: center;
+    color: var(--text-muted);
+    background-color: #f8fafc;
+    border: 1px dashed #64748b;
+    border-radius: var(--radius);
+}
+
+/* 11. GT-101 - Checkout Modal */
+
+/* Style the native HTML checkout dialog. */
 #checkout-dialog {
-  width: 90%;
-  max-width: 450px;
-  max-height: 90vh;
-  margin: auto;
-  padding: 24px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  background-color: var(--card-bg);
-  box-shadow: var(--shadow-md);
+    width: 90%;
+    max-width: 450px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    box-shadow: var(--shadow-md);
+    overflow-y: auto;
 }
 
 /* Darken the background when the modal is open. */
 #checkout-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
-/* Space below the modal heading. */
+/* Checkout modal heading. */
 #checkout-dialog h2 {
-  margin-bottom: 20px;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
 }
 
 /* Arrange form fields vertically using CSS Grid. */
 #checkout-form {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
 }
 
-/* Style the input fields. */
+/* Style checkout form labels. */
+#checkout-form label {
+    font-weight: 500;
+}
+
+/* Style checkout form input fields. */
 #checkout-form input {
-  width: 100%;
-  min-width: 0;
-  padding: 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font: inherit;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font: inherit;
 }
 
-/* Align the action buttons using Flexbox. */
+/* Align form action buttons using Flexbox. */
 .checkout-actions {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
 }
 
-/* Equipment search input */
-#equipment-search {
-  display: block;
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 16px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  font: inherit;
-}
-label[for="equipment-search"] {
-  display: block;
-  margin-top: 12px;
-  margin-bottom: 6px;
-}
+/* 12. Success Notifications */
 
-/* GT-106: Empty search results message. */
-.search-message {
-  padding: 16px;
-  text-align: center;
-  color: var(--text-muted);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius);
-}
-
-/* Equipment heading and success notification. */
+/* Arrange the equipment heading and notification. */
 .equipment-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .equipment-header h2 {
-  margin: 0;
+    margin: 0;
 }
 
-/* Success notification styling. */
+/* Style successful operation messages. */
 #success-notification {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #166534;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--success-text);
 }
 
+/* Display the notification background only when text exists. */
 #success-notification:not(:empty) {
-  background-color: #f0fdf4;
-  border: 1px solid #86efac;
-  border-radius: var(--radius);
-  padding: 4px 8px;
+    background-color: var(--success-bg);
+    border: 1px solid #86efac;
+    border-radius: var(--radius);
+    padding: 6px 10px;
 }
 
-/* GT-108: Active loans heading and export button. */
+/* 13. GT-108 - CSV Export */
+
+/* Arrange the Active Loans heading and export button. */
 .loans-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .loans-header h2 {
-  margin: 0;
+    margin: 0;
+}
+
+/* 14. Keyboard Accessibility */
+
+/* Provide visible focus indicators for interactive elements. */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* 15. Responsive Component Styles */
+
+/* Adjust components for smaller screens. */
+@media (max-width: 480px) {
+    .equipment-card,
+    .loan-card {
+        padding: 14px;
+    }
+
+    #checkout-dialog {
+        padding: 18px;
+    }
+
+    .checkout-actions .btn {
+        flex: 1;
+    }
+
+    #success-notification:not(:empty) {
+        width: 100%;
+    }
+}
+
+/* 16. Reduced Motion Accessibility */
+
+/* Respect users who prefer reduced visual motion. */
+@media (prefers-reduced-motion: reduce) {
+    .equipment-card,
+    .btn {
+        transition: none;
+    }
 }
