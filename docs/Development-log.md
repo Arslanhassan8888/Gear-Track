@@ -498,7 +498,9 @@ I created three Cypress tests to verify overdue detection, summary totals and au
 I used `cy.clock()` to simulate a fixed date and ensure repeatable testing.
 All manual and automated tests passed.
 
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
 
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
 
 ### 7.7 Problems Encountered and Fixes
 

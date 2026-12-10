@@ -38,3 +38,16 @@
 **Actual result:** All three Cypress tests passed, confirming the return button visibility, successful equipment return, updates to both lists and data persistence after refreshing the page.
 
 **Result:** 3/3 tests passed.
+
+
+## 4. GT-105 — Overdue Loan Highlighting
+
+**Objective:** Verify overdue loan identification and dynamic summary counters.
+
+![GT-105 Cypress test results](Evidence%20Picture/GT-105-02-cypress.png)
+
+**Figure 4 — Automated overdue loan testing.**
+
+**Actual result:** All three Cypress tests passed, confirming correct overdue highlighting, handling of loans due today, accurate summary counters and automatic updates after returning overdue equipment.
+
+**Result:** 3/3 tests passed.

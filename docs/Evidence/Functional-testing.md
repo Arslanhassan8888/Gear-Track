@@ -66,3 +66,17 @@
 **Actual result:** The equipment became available, the active loan was removed, the active loan counter decreased and a success notification appeared.
 
 **Result:** Passed.
+
+## 4. GT-105 — Overdue Loan Highlighting
+
+### 4.1 Overdue Highlighting and Summary Counters
+
+**Objective:** Verify overdue loan identification, colour highlighting and summary counter accuracy.
+
+![Overdue loan highlighting](Evidence%20Picture/GT-105-01-overdue-highlighting.png)
+
+**Figure 6 — Overdue highlighting and loan summary counters.**
+
+**Actual result:** The overdue loan was highlighted in red and the non-overdue loan in green. Both status indicators and summary counters displayed the correct information.
+
+**Result:** Passed.
