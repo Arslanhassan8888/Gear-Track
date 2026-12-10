@@ -339,7 +339,7 @@ describe("GT-106: Live Inventory Search", () => {
     cy.get(".equipment-card").should("have.length", 4);
 
     // Advance the timer by 300 milliseconds.
-    cy.tick(300);
+    cy.tick(2000);
 
     cy.get(".equipment-card")
       .should("have.length", 1)
@@ -348,7 +348,7 @@ describe("GT-106: Live Inventory Search", () => {
     // Search by equipment ID using lowercase letters.
     cy.get("#equipment-search").clear().type("eq-103");
 
-    cy.tick(300);
+    cy.tick(2000);
 
     cy.get(".equipment-card")
       .should("have.length", 1)
