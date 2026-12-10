@@ -13,3 +13,29 @@
 **Actual result:** Selecting Cameras displayed only Canon EOS R6 and Sony FX3.
 
 **Result:** Passed.
+
+## 2. GT-101 — Checkout Form Modal
+
+### 2.1 Checkout Modal Test
+
+**Objective:** Verify that clicking Checkout opens the modal with the required form fields.
+
+![Checkout modal test](Evidence%20Picture/GT-101-01-checkout-modal.png)
+
+**Figure 2 — Checkout modal test.**
+
+**Actual result:** The modal displayed all three required fields, Cancel and Confirm Checkout buttons.
+
+**Result:** Passed.
+
+### 2.2 Successful Checkout Test
+
+**Objective:** Verify that a successful checkout updates both dashboard panels.
+
+![Successful checkout test](Evidence%20Picture/GT-101-02-successful-checkout.png)
+
+**Figure 3 — Successful equipment checkout.**
+
+**Actual result:** The equipment status changed to loaned, a new active loan appeared, and a success notification was displayed.
+
+**Result:** Passed.

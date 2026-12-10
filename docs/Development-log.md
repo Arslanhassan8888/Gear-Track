@@ -122,6 +122,8 @@ I completed the following tests:
 
 I inserted the test values into localStorage and checked the results after refreshing the application. I restored the original data after testing.
 
+**Security testing evidence:** [Security Testing](Evidence/Security-testing.md)
+
 ### 3.7 Problems Encountered and Fixes
 
 During testing, I initially used the wrong localStorage key. I identified the correct keys using `Object.keys(localStorage)`.
@@ -223,6 +225,10 @@ I created three end-to-end tests:
 
 Cypress reported three passing tests and no failures. I saved screenshots as testing evidence.
 
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
+
 ### 4.7 Problems Encountered and Fixes
 
 During development, I encountered `ReferenceError` messages when attempting to access variables before they had been initialised. I corrected the order of the variable declarations and filtering operations.
@@ -300,6 +306,10 @@ All four GT-101 Cypress tests passed, alongside the three existing GT-102 tests.
 
 **Test isolation:** I used `http://127.0.0.1:5501` for Cypress and kept normal development on port `5500`. This separated their `localStorage` data. Cypress used `beforeEach()` and `onBeforeLoad()` to restore known sample equipment and loan records before each test, making the tests repeatable.
 The successful checkout test used the fixed return date `2036-12-20` to satisfy future-date validation. This date will require updating from 20 December 2036 onwards.
+
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
 
 ### 5.7 Problems Encountered and Fixes
 
@@ -407,6 +417,8 @@ For automated testing, I implemented three Cypress tests covering:
 - Preserving the returned equipment status after refreshing the page.
 
 I reused the existing Cypress test environment on port `5501` and the shared `beforeEach()` function to prepare fresh sample data before each test.
+
+
 
 ### 6.7 Problems Encountered and Fixes
 
