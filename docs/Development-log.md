@@ -754,6 +754,12 @@ Additional checks for returned loan exclusion, empty exports and simulated expor
 
 Cypress automated testing was not performed for this ticket. Manual testing was used to evaluate the implemented export functionality. This limits the ability to automatically detect future regressions.
 
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
+
+**Security testing evidence:** [Security Testing](Evidence/Security-testing.md)
+
 ### 10.7 Problems Encountered and Fixes
 
 **Problem 1 — Special characters in CSV values**

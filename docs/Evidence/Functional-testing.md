@@ -108,3 +108,28 @@
 
 **Result:** Passed.
 
+## 6. GT-108 — CSV Export
+
+### 6.1 CSV Download Test
+
+**Objective:** Verify that the Export CSV button downloads a CSV file with a date-based filename.
+
+![Successful CSV download](Evidence%20Picture/GT-108-01-csv-download.png)
+
+**Figure 9 — Successful CSV file download.**
+
+**Actual result:** The file `geartrack-loans-2026-12-10.csv` was downloaded successfully.
+
+**Result:** Passed.
+
+### 6.2 CSV Content Verification Test
+
+**Objective:** Verify that the exported CSV contains the required columns and only active loan records.
+
+![Exported CSV contents](Evidence%20Picture/GT-108-02-csv-contents.png)
+
+**Figure 10 — Exported active loan records displayed in Microsoft Excel.**
+
+**Actual result:** All five column headers and both active loan records were displayed correctly. Returned equipment was excluded from the export.
+
+**Result:** Passed.

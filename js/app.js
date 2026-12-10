@@ -42,7 +42,7 @@ function start() {
   initialiseCheckoutModal();
   initialiseEquipmentSearch();
   initialiseCsvExport();
-  
+
 }
 
 /**
@@ -534,7 +534,7 @@ async function renderActiveLoans() {
 
   // Display a message when no active loans are found.
   if (activeLoans.length === 0) {
-    const message = document.createElement("p");
+    const message = document.createElement("li");
     message.textContent = "No active loans.";
 
     container.replaceChildren(message);
@@ -547,7 +547,7 @@ async function renderActiveLoans() {
     const item = equipment.find((e) => e.id === loan.equipmentId);
 
     // Create the loan card and apply its CSS class.
-    const card = document.createElement("div");
+    const card = document.createElement("li");
     card.classList.add("loan-card");
     card.dataset.loanId = loan.id;
 
@@ -567,7 +567,7 @@ async function renderActiveLoans() {
     loanStatus.append(statusLabel);
 
     // Create the equipment heading.
-    const heading = document.createElement("h4");
+    const heading = document.createElement("h3");
     heading.textContent = item ? item.name : "Unknown Equipment";
 
     // Create the borrower name details.

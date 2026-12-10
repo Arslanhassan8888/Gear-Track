@@ -63,3 +63,15 @@
 **Actual result:** Both Cypress tests passed, confirming name and ID searching, debounce behaviour, combined filtering and empty search results handling.
 
 **Result:** 2/2 tests passed.
+
+## 6. GT-108 — CSV Export
+
+**Objective:** Verify CSV export functionality, filename format, column headers and active loan data.
+
+![GT-108 Cypress test results](Evidence%20Picture/GT-108-05-cypress.png)
+
+**Figure 6 — Automated CSV export testing.**
+
+**Actual result:** The Cypress test passed, confirming that the download was triggered and the generated CSV contained the correct filename, headers and expected loan details.
+
+**Result:** 1/1 test passed.

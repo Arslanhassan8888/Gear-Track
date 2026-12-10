@@ -37,3 +37,23 @@
 **Actual result:** The injected script was displayed as plain text in both the Available Equipment and Active Loans sections without executing JavaScript.
 
 **Result:** Passed.
+
+## 2. GT-108 — CSV Formula Injection Mitigation
+
+### 2.1 CSV Formula Injection Test
+
+**Objective:** Verify that potentially unsafe spreadsheet formulas are treated as text during CSV export.
+
+![CSV formula input](Evidence%20Picture/GT-108-03-csv-injection-input.png)
+
+**Figure 4 — Formula entered into the borrower name field.**
+
+![CSV formula sanitisation result](Evidence%20Picture/GT-108-04-csv-injection-result.png)
+
+**Figure 5 — Sanitised formula displayed in Microsoft Excel.**
+
+**Actual result:** The application prefixed the formula with an apostrophe. Excel displayed the value as text instead of calculating the formula.
+
+**Result:** Passed.
+
+**Limitation:** This test confirms the mitigation for the tested input in Microsoft Excel but does not guarantee protection across all spreadsheet applications.

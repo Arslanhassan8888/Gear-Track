@@ -2,6 +2,16 @@
 
 Complete GT-101 to GT-104 and select 2 from GT-105 to GT-108
 
+
+
+**Mandatory tickets completed:** 4/4
+
+**Stretch tickets completed:** 3/4
+
+**Total tickets completed:** 7/8
+
+The minimum project requirements have been met by completing all four mandatory tickets and three stretch tickets.
+
 ## [GT-101] Feature: Checkout Form Modal (Complexity: Low)
 **Description:**
 Add a "Checkout Equipment" button next to available equipment items. Clicking this button opens a simple form modal allowing department staff to initiate a loan.
@@ -12,6 +22,14 @@ Add a "Checkout Equipment" button next to available equipment items. Clicking th
 - Submitting the form calls dataService.saveLoan().
 - On successful submit, the modal closes, and both the Equipment List and Active Loans sections refresh without a page reload.
 
+**Status:** Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
+
 ## [GT-102] Feature: Equipment Category Filtering (Complexity: Low)
 **Description:**
 Add a category dropdown at the top of the Equipment section so staff can filter items.
@@ -21,6 +39,14 @@ Add a category dropdown at the top of the Equipment section so staff can filter 
 - Selecting an option instantly filters the displayed list without page reload.
 - The system dynamically generates categories from available data rather than hardcoding values in HTML.
 
+**Status:** Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
+
 ## [GT-103] Security Refactor: DOM-based XSS Mitigation (Complexity: Medium)
 **Description:**
 The current UI rendering in app.js uses raw template literals injected directly into innerHTML. If user input contains malicious HTML or script tags (e.g., in borrowerName or equipment.name), it will execute in the browser. Refactor the rendering logic to prevent DOM-based XSS.
@@ -29,6 +55,12 @@ The current UI rendering in app.js uses raw template literals injected directly 
 - Replace raw string interpolation in innerHTML with textContent nodes, document.createElement(), or a sanitised string helper.
 - Entering ```<script>alert('xss')</script>``` or ```<img src="x" onerror="alert(1)">``` into borrower details or equipment titles displays the literal string on screen without executing code.
 - Add a section to your walkthrough explaining why innerHTML interpolation with unsanitised user input poses a security risk.
+
+**Status:**  Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Security testing evidence:** [Security Testing](docs/Evidence/Security-testing.md)
 
 ## [GT-104] Feature: Return Equipment Flow (Complexity: Medium)
 **Description:**
@@ -40,6 +72,14 @@ Implement a "Return" action on active loan items to mark equipment as returned a
 - Clicking "Mark Returned" updates the loan's status to returned and sets the corresponding equipment's status back to available.
 - The card moves out of the Active Loans view immediately.
 
+**Status:**  Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
+
 ## [GT-105] Feature: Overdue Loan Highlight & Notification (Complexity: Medium-High)
 **Description:**
 Visually flag active loans past their return date and display an overdue warning counter on the dashboard.
@@ -48,6 +88,14 @@ Visually flag active loans past their return date and display an overdue warning
 - Compare dueDate against the current date on render.
 - If dueDate is earlier than today, add an .overdue class to the loan card (styled with red border/background tint).
 - Display an status summary pill at the top of the Active Loans panel showing X Overdue Loans.
+
+**Status:**  Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
 
 
 ## [GT-106] Feature: Live Inventory Search & Debouncing (Complexity: Medium)
@@ -59,6 +107,14 @@ Add a real-time search bar above the equipment list so staff can quickly locate 
 - As the user types, the equipment list filters immediately based on matching `name` or `id` (case-insensitive).
 - Implement a simple debounce helper (e.g., 250ms-300ms delay) to ensure filtering logic doesn't fire excessively on every keystroke.
 - If no items match the query, display an inline empty-state message (e.g., *"No equipment matching your search"*).
+
+**Status:**  Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
 
 ---
 
@@ -72,6 +128,9 @@ Add an analytics summary bar at the top of the application to give staff immedia
 - Add a `getStats()` method in `dataService.js` that calculates these metrics dynamically from the current equipment and loan records.
 - The stats bar updates automatically whenever a loan is created or checked in.
 
+**Status:**  To Do (Not Selected)
+
+**Reason:** This optional stretch ticket was not selected, as GT-105, GT-106 and GT-108 were prioritised instead. The feature remains a potential future enhancement.
 ---
 
 ## [GT-108] Feature: Export Active Loans to CSV (Complexity: High)
@@ -86,4 +145,13 @@ Provide an "Export to CSV" action on the Active Loans panel allowing staff to do
 - Handled entirely on the client side without relying on external libraries or backend API endpoints.
 
 ---
+**Status:** Done
+
+**Development log:** [Development Log](docs/Development-log.md)
+
+**Manual testing evidence:** [Functional Testing](docs/Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](docs/Evidence/Automated-testing.md)
+
+**Security testing evidence:** [Security Testing](docs/Evidence/Security-testing.md)
 
