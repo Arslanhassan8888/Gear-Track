@@ -418,7 +418,9 @@ For automated testing, I implemented three Cypress tests covering:
 
 I reused the existing Cypress test environment on port `5501` and the shared `beforeEach()` function to prepare fresh sample data before each test.
 
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
 
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
 
 ### 6.7 Problems Encountered and Fixes
 
@@ -495,6 +497,8 @@ I verified that overdue loans are highlighted in red, while current and future l
 I created three Cypress tests to verify overdue detection, summary totals and automatic updates after equipment returns.
 I used `cy.clock()` to simulate a fixed date and ensure repeatable testing.
 All manual and automated tests passed.
+
+
 
 ### 7.7 Problems Encountered and Fixes
 

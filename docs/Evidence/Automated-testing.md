@@ -26,3 +26,15 @@
 **Actual result:** All four Cypress tests passed, confirming correct modal behaviour, equipment availability and successful loan creation.
 
 **Result:** 4/4 tests passed.
+
+## 3. GT-104 — Return Equipment Flow
+
+**Objective:** Verify the equipment return functionality and data persistence.
+
+![GT-104 Cypress test results](Evidence%20Picture/GT-104-03-cypress.png)
+
+**Figure 3 — Automated equipment return testing.**
+
+**Actual result:** All three Cypress tests passed, confirming the return button visibility, successful equipment return, updates to both lists and data persistence after refreshing the page.
+
+**Result:** 3/3 tests passed.

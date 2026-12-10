@@ -39,3 +39,30 @@
 **Actual result:** The equipment status changed to loaned, a new active loan appeared, and a success notification was displayed.
 
 **Result:** Passed.
+
+
+## 3. GT-104 — Return Equipment Flow
+
+### 3.1 Return Confirmation Test
+
+**Objective:** Verify that users must confirm an equipment return.
+
+![Return confirmation dialog](Evidence%20Picture/GT-104-01-return-confirmation.png)
+
+**Figure 4 — Equipment return confirmation dialog.**
+
+**Actual result:** A confirmation dialog displayed the equipment name and provided OK and Cancel options.
+
+**Result:** Passed.
+
+### 3.2 Successful Return Test
+
+**Objective:** Verify that returning equipment updates both equipment and active loan lists.
+
+![Successful equipment return](Evidence%20Picture/GT-104-02-successful-return.png)
+
+**Figure 5 — Successful equipment return.**
+
+**Actual result:** The equipment became available, the active loan was removed, the active loan counter decreased and a success notification appeared.
+
+**Result:** Passed.
