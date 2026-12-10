@@ -586,6 +586,11 @@ I prepared two Cypress tests covering search functionality, combined filtering a
 I used `cy.clock()` and `cy.tick()` to test the debounce delay.
 All manual tests passed.
 
+**Manual testing evidence:** [Functional Testing](Evidence/Functional-testing.md)
+
+**Automated testing evidence:** [Cypress Testing](Evidence/Automated-testing.md)
+
+
 ### 8.7 Problems Encountered and Fixes
 
 **Problem 1 — Search input did not update the equipment list**

@@ -51,3 +51,15 @@
 **Actual result:** All three Cypress tests passed, confirming correct overdue highlighting, handling of loans due today, accurate summary counters and automatic updates after returning overdue equipment.
 
 **Result:** 3/3 tests passed.
+
+## 5. GT-106 — Live Inventory Search
+
+**Objective:** Verify equipment searching, debounce behaviour and combined category filtering.
+
+![GT-106 Cypress test results](Evidence%20Picture/GT-106-03-cypress.png)
+
+**Figure 5 — Automated inventory search testing.**
+
+**Actual result:** Both Cypress tests passed, confirming name and ID searching, debounce behaviour, combined filtering and empty search results handling.
+
+**Result:** 2/2 tests passed.

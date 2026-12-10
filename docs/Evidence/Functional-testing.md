@@ -80,3 +80,31 @@
 **Actual result:** The overdue loan was highlighted in red and the non-overdue loan in green. Both status indicators and summary counters displayed the correct information.
 
 **Result:** Passed.
+
+## 5. GT-106 — Live Inventory Search
+
+### 5.1 Equipment Search Test
+
+**Objective:** Verify partial and case-insensitive equipment searching.
+
+![Equipment search test](Evidence%20Picture/GT-106-01-equipment-search.png)
+
+**Figure 7 — Equipment search using a partial name.**
+
+**Actual result:** Searching for "can" displayed only the Canon EOS R6 equipment card.
+
+**Result:** Passed.
+
+
+### 5.2 No Matching Equipment Test
+
+**Objective:** Verify that a message is displayed when no equipment matches the search query.
+
+![No matching equipment](Evidence%20Picture/GT-106-02-no-search-results.png)
+
+**Figure 8 — Empty search results message.**
+
+**Actual result:** Searching for "xs" displayed the message "No equipment matching your search."
+
+**Result:** Passed.
+

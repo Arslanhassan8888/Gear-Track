@@ -380,4 +380,47 @@ describe("GT-106: Live Inventory Search", () => {
     cy.get(".equipment-card").should("have.length", 4);
   });
 });
+
+/*
+ * GT-108 - CSV EXPORT TESTS
+ */
+describe("GT-108: CSV Export", () => {
+  it("exports active loans with correct headers and data", () => {
+    // Intercept the download link.
+    cy.window().then((win) => {
+      cy.stub(win.HTMLAnchorElement.prototype, "click")
+        .as("download");
+    });
+
+    // Click the CSV export button.
+    cy.get("#export-csv").click();
+
+    // Verify that the download was triggered.
+    cy.get("@download").should("have.been.calledOnce");
+
+    // Retrieve the generated download link.
+    cy.get("@download").then((stub) => {
+      const link = stub.firstCall.thisValue;
+
+      // Verify the filename format.
+      expect(link.download).to.match(
+        /^geartrack-loans-\d{4}-\d{2}-\d{2}\.csv$/
+      );
+
+      // Decode the generated CSV content.
+      const csvContent = decodeURIComponent(link.href.split(",")[1]);
+
+      // Verify the CSV headers.
+      expect(csvContent).to.include(
+        "Loan ID,Equipment Name,Borrower Name,Borrower Email,Due Date"
+      );
+
+      // Verify the exported active loan details.
+      expect(csvContent).to.include(
+        '"LN-501","Sony FX3","Alex Root","alexroot@college.ac.uk","2036-08-15"'
+      );
+    });
+  });
+});
+
 });
