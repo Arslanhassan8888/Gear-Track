@@ -800,3 +800,27 @@ Further improvements could include automated regression testing and additional v
 - https://datatracker.ietf.org/doc/html/rfc4180
 - https://owasp.org/www-community/attacks/CSV_Injection
 
+## Final UI Improvements and Accessibility Testing
+
+**Date:** 10 December 2026
+
+### Implementation
+
+- Improved responsive layout, colour contrast and semantic HTML.
+- Enhanced keyboard focus indicators and accessibility.
+- Expanded the equipment inventory and displayed equipment IDs.
+
+### Testing Results
+
+- Mobile and tablet responsive testing: Passed.
+- W3C HTML and CSS validation: Zero errors.
+- Lighthouse: 100/100 accessibility and 95/100 performance.
+- Keyboard focus visibility: Passed.
+- axe DevTools: Zero detected issues.
+- WAVE: Zero errors, zero contrast errors and 10/10 AIM score.
+
+**Responsive design evidence:** [Responsive Testing](Evidence/Responsive-testing.md)
+
+**Accessibility testing evidence:** [Accessibility Testing](Evidence/Accessibility-testing.md)
+
+**Status:** Completed
