@@ -60,3 +60,27 @@ This implementation preserved the responsibility of “dataService .js” while 
 The selected approach enhances maintainability and extensibility but introduces additional rendering operations when recreating equipment cards. Wagner, Lewis and Polard (2025) explain how DOM size and Layout complexity affect interaction performance. However, our project uses a relatively small inventory; I considered this trade-off reasonable.
 
 Another limitation is that category generation occurs only during application initialisation. Therefore, future real-time inventory changes would require the dropdown to be updated automatically to ensure it remains consistent with stored data.
+
+# ADR-003 – GT-101: Checkout Form Modal
+
+## Context and Problem Analysis
+
+The original GearTrack allowed department staff to check equipment availability but lacked loan-creation functionality. GT-101 therefore required an interactive checkout interface to collect borrower information while minimising disruption to existing dashboard interactions. Fessenden (2017) explains that “modal dialogs” direct user attention towards specific actions but may interrupt ongoing workflow; consequently, a short modal form was selected as an appropriate solution for GearTracks’ checkout process
+
+## Alternative Solutions and Critical Evaluation
+
+JavaScript’s “prompt” methods offered the advantage of requiring minimal code. However, MDN Web Docs (2026) explain that this method retrieves a single text value from users. Collecting borrower details would therefore require multiple consecutive prompts, restricting input validation and interface customisation. Consequently, this approach was unsuitable for this application’s checkout functionality.
+
+In contrast, a custom modal developed using HTML, CSS and JavaScript would offer greater design and flexibility. However, W3C (2024) highlight accessibility requirements, including keyboard navigation and focus management. Implementing these behaviours manually would require additional development and maintenance effort.
+
+## Architectural Decision and Justification
+
+I considered the native HTML “dialog” element suitable because “showModal()” provides automatic focus management and prevents background interaction (web.dev, 2023). These support accessibility while reducing implementation complexity.
+
+I also implemented a single reusable modal that uses “dataset” to store the selected equipment ID. I combined native HTML validation with JavaScript checks for borrower details and return dates. MDN Web Docs (2025) explain that native constraint validation reduces additional JavaScript requirements and improves maintainability
+
+In addition, I preserved the separation between interface management and data persistence by using asynchronous operations. According JavaScript.info (2020), “async/await” allows execution to wait for a Promise to settle. This ensures both dashboard sections refresh after successful loan creation through “dataService. saveLoan ()” without reloading the page.
+
+## Consequences and Trade-offs
+
+Despite these benefits, users can bypass client-side validation, and OWASP (2019) recommends implementing server-side validation. Therefore, although the current approach meets GearTrack's requirements, a production environment would need server-side validation to improve security and protect data integrity.
