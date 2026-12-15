@@ -134,3 +134,29 @@ I also used “aria-live=”polite”” for the summary counters, allowing assi
 ## Consequences and Trade-offs
 
 Although the chosen approach avoids storing redundant information, overdue statuses are updated only when the loan list is rendered. Okolie (2024) explain that “setInterval()” enables a function to execute repeatedly at specified intervals and consequently provides a solution for automatically updating overdue statuses without requiring user interaction.
+
+# ADR-006 — Live Inventory Search and Debouncing (GT-106)
+
+## Context and Problem Analysis
+
+Category filtering improved GearTrack’s usability. Department staff still need to browse several equipment records to find specific items. To address this limitation, GT-106 introduced the requirement for live searching by equipment name or ID, while preserving category filtering functionality and avoiding unnecessary rendering operations.
+
+## Alternative Solutions and Critical Evaluation
+
+Implementing a search field with a dedicated search button was considered an initial solution, following the W3C (2023a) example. Despite reducing unnecessary filtering operations, this approach would introduce additional user interaction and fail to fully address the live search requirement.
+
+I also considered using the `input` event, which responds to input field changes. However, I recognised that executing filtering and rendering functions after every keystroke could result in unnecessary processing and potentially reduce performance as the inventory expands (MDN Web Docs, 2024).
+
+## Decision and Architectural Impact
+
+I considered a reusable `debounce()` function the most suitable approach for balancing responsiveness and processing efficiency. Gamble (2024) demonstrates how combining `setTimeout()` and `clearTimeout()` delays function execution until users pause typing. Initially, I experimented with a 300-millisecond delay but found the difference difficult to observe. Therefore, I increased the delay to 2,000 milliseconds to make the debouncing behaviour more noticeable and easier to evaluate.
+
+Lemonaki (2022) demonstrates how `toLowerCase()` and `includes()` allow partial matching regardless of letter case. I combined these methods with `trim()` within `renderEquipmentList()`, enabling department staff to search by equipment name or ID while using the existing category filter.
+
+GitLab (2026) explains the importance of empty-state messages when no search results are available. Following this guidance, I implemented an informative message using the secure DOM methods introduced in GT-103. Reusing the existing rendering function also preserved the search criteria after checkout and return operations without modifying `dataService.js`.
+
+## Consequences and Trade-offs
+
+While the 2000-millisecond delay was beneficial for evaluating debouncing during development, waiting two seconds for search results could slow down staff operations. Therefore, reducing the delay to 300 milliseconds in production could improve responsiveness and support a smoother daily workflow.
+
+Although debouncing reduces the frequency of filtering operations, `filter()` still evaluates each array element. While this approach remains suitable for GearTrack’s current inventory size, implementing server-side filtering and database indexing could improve performance and scalability when managing equipment across multiple departments (Gamble, 2024).
