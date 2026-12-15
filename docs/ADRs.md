@@ -84,3 +84,27 @@ In addition, I preserved the separation between interface management and data pe
 ## Consequences and Trade-offs
 
 Despite these benefits, users can bypass client-side validation, and OWASP (2019) recommends implementing server-side validation. Therefore, although the current approach meets GearTrack's requirements, a production environment would need server-side validation to improve security and protect data integrity.
+
+# ADR-004 — Return Equipment Flow (GT-104)
+
+## Context and Problem Analysis
+
+After completing GT-011, GearTrack allowed staff to create loans but did not support equipment returns. GT-104 therefore required a mechanism to restore equipment availability, update loan statuses and keep both dashboard sections consistent without reloading the webpage. Furthermore, retaining historical loan records was considered important to support future reporting and maintain a complete loan history.
+
+## Alternative Solutions and Critical Evaluation
+
+I initially considered permanently removing completed loan records using JavaScript’s “splice()” method, which allows elements to be removed directly from an existing array. Although this would make active loan management easier, historical loan information would be lost when saving the updated records (JavaScript.info, 2023).
+
+An alternative approach involved maintaining separate collections for active and returned loans. Rascia and Tagliaferri (2017) demonstrate how push() and splice() add and remove elements from an array. However, transferring loan records between separate collections would require additional persistence operations and increase overall implementation complexity.
+
+## Decision and Architectural Impact
+
+I considered the status-based approach more suitable because it preserves loan history without introducing additional collections and allows us to keep the business logic separate from interface responsibilities. Consequently, implementing “returnLoan()” within “dataService.js” preserved GearTrack’s existing architectural separation of concerns (Ardalis, 2023).
+
+According to MDN Web Docs (2026), “find()” returns the first array element matching a specified condition. I selected this method to locate the loan and equipment records, confirm their existence, and ensure the loan remained active before updating their status, which helped prevent invalid return operations.
+
+In addition, Sahil (2024) explains that “filter()” creates a new array without modifying the original. Therefore, I used this method within “renderActiveLoans()” to hide returned loans while retaining historical records. Reusing existing rendering functions also reduces code duplication and maintains architectural consistency.
+
+## Consequences and Trade-offs
+
+While my selected approach preserves loan history, equipment and loan records are saved separately in " localStorage ", which could cause data inconsistencies if either operation fails. According to SQLite.org (2026), database transactions prevent this problem by ensuring related changes succeed or fail together, helping maintain data consistency.
