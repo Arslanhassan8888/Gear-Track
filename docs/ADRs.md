@@ -108,3 +108,29 @@ In addition, Sahil (2024) explains that “filter()” creates a new array witho
 ## Consequences and Trade-offs
 
 While my selected approach preserves loan history, equipment and loan records are saved separately in " localStorage ", which could cause data inconsistencies if either operation fails. According to SQLite.org (2026), database transactions prevent this problem by ensuring related changes succeed or fail together, helping maintain data consistency.
+
+# ADR-005 — Overdue Loan Highlighting (GT-105)
+
+## Context and Problem Analysis
+
+After the implementations done so far, the application displayed active loans without distinguishing overdue equipment, making it difficult for department staff to recognise loans that require immediate attention. GT-105 required automatic data comparison, visual highlighting and a dynamic overdue counter, while keeping the existing data structure and supporting accessibility requirements.
+
+## Alternative Solutions and Critical Evaluation
+
+I initially considered comparing dates directly as strings using the “YYYY-MM-DD” format, which follows the internationally recognised ISO 8601 standard and requires minimal code adjustments. However, I recognised that this approach depends on consistent data formatting, which could reduce flexibility when introducing different data representations in the future (ISO, 2026).
+
+Alternatively, I considered storing an additional overdue status in “localStorage”. However, Redux (2026) recommends calculating values from existing data rather than storing unnecessary information. Consequently, I noticed and confirmed that, in Redux state, this approach could duplicate information and require additional updates to ensure overdue statuses remained accurate over time.
+
+## Decision and Architectural Impact
+
+I decided to use native JavaScript “Date” objects because they provide greater flexibility in data comparison and manipulation. Schultz (2024) explains how “setHours()” supports date comparisons without considering time, allowing me to implement “isOverdue()” by normalising both dates to midnight and preventing the incorrect classification of loans due today.
+
+Furthermore, using a reusable date-comparison function enabled “renderActiveLoans()” to identify overdue loans and calculate summary counters without changing “dataService.js”. This approach supports architectural consistency, reduces code duplication and avoids additional stored properties.
+
+W3C (2023) identifies the importance of communicating information through methods beyond colour alone. Combining dynamically applied CSS classes with descriptive status text addressed this accessibility requirement and helped users identify overdue loans without relying exclusively on colour.
+
+I also used “aria-live=”polite”” for the summary counters, allowing assistive technologies to inform users about content changes while minimising interruption to ongoing user interactions (MDN Web Docs, 2025a).
+
+## Consequences and Trade-offs
+
+Although the chosen approach avoids storing redundant information, overdue statuses are updated only when the loan list is rendered. Okolie (2024) explain that “setInterval()” enables a function to execute repeatedly at specified intervals and consequently provides a solution for automatically updating overdue statuses without requiring user interaction.
