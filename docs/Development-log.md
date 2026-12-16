@@ -386,17 +386,11 @@ I used `find()` to locate individual loan and equipment records and `filter()` t
 
 ### 6.5 Implementation
 
-I first created the asynchronous `returnLoan(loanId)` method inside `dataService.js`.
-The method retrieves the loan records and uses `find()` to locate the loan associated with the provided ID.
-I introduced validation to check whether the loan exists, whether its status is active and whether the associated equipment exists. If any of these conditions are not satisfied, the method throws an error.
-After successful validation, the loan status is changed to `returned`, and the equipment status is changed to `available`. Both updated arrays are then saved in `localStorage`.
-In `app.js`, I modified `renderActiveLoans()` to use `filter()` so that only loans with an active status are displayed.
-I also added a message informing the user when there are no active loans.
-I created a Mark Returned button for each active loan using `document.createElement()` and `textContent`, maintaining the secure DOM rendering approach introduced in GT-103.
-An asynchronous click event listener calls `dataService.returnLoan()` and uses `try...catch` to handle possible errors.
-After a successful return, the existing `renderEquipmentList()` and `renderActiveLoans()` functions refresh both sections without reloading the page. The currently selected equipment category is preserved.
-
-Finally, I added an `aria-label` containing the equipment name to make each return button more descriptive for screen reader users.
+I implemented the asynchronous `returnLoan(loanId)` method in `dataService.js`, using `find()` to locate the loan and associated equipment. After validating both records and confirming the loan was active, I updated their statuses to `returned` and `available` respectively and saved the changes in `localStorage`.
+In `app.js`, I used `filter()` within `renderActiveLoans()` to display only active loans and added an empty-state message.
+I created a Mark Returned button using `createElement()` and `textContent`, with an asynchronous event listener and `try...catch` for error handling.
+After a successful return, the existing rendering functions refresh both sections without reloading the page while preserving the selected category.
+Finally, I added an `aria-label` containing the equipment name to improve screen reader accessibility.
 
 ### 6.6 Testing and Error Simulation
 
