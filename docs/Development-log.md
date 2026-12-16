@@ -85,16 +85,15 @@ I studied `createElement()`, `textContent`, `append()`, `replaceChildren()`, `ma
 I also used AI explanations to improve my understanding of arrow functions, parameters, return and DOM manipulation.
 
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
+- https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html
+- https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+- https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
 - https://www.javascripttutorial.net/javascript-async-await/
 - https://www.programiz.com/javascript/arrow-function
-- https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
-- https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
-
--https://jcarpizo.github.io/owasp-info/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html
--https://escapehtml.com/how-to-escape-html-strings-to-prevent-xss-attacks-in-frontend-development
--https://github.com/mganss/HtmlSanitizer
+- https://escapehtml.com/how-to-escape-html-strings-to-prevent-xss-attacks-in-frontend-development
 
 ### 3.4 Selected Solution and Justification
 
@@ -169,16 +168,16 @@ I also explored Jest and Cypress for automated testing. I investigated their pur
 
 **Relevant research sources:**
 
+- https://javascript.info/styles-and-classes
+- https://javascript.info/array-methods
+- https://javascript.info/map-set
+- https://javascript.info/events-change-input
+- https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
-- https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event
 - https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
 - https://jestjs.io/docs/getting-started
 - https://docs.cypress.io/app/end-to-end-testing/writing-your-first-end-to-end-test
-- https://docs.cypress.io/app/core-concepts/best-practices
 
 
 ### 4.4 Selected Solution and Justification
@@ -338,13 +337,16 @@ A remaining limitation is that GearTrack uses browser `localStorage` rather than
 
 ### 5.9 References
 
-- https://web.dev/learn/html/dialog/
-- https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+- https://www.nngroup.com/articles/modal-nonmodal-dialog/
+- https://html.spec.whatwg.org/dev/timers-and-user-prompts.html
+- https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+- https://web.dev/learn/html/dialog
+- https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation
+- https://javascript.info/async-await
+- https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
 - https://www.joshwcomeau.com/css/interactive-guide-to-grid/
 - https://design.dev/guides/flexbox/
-- https://docs.cypress.io/app/core-concepts/test-isolation?
-
+- https://docs.cypress.io/app/core-concepts/test-isolation
 
 ## 6. GT-104 — Return Equipment Flow
 
@@ -439,7 +441,12 @@ A remaining limitation is that loan and equipment records are saved separately i
 
 ### 6.9 References
 
+- https://javascript.info/array-methods
+- https://www.digitalocean.com/community/tutorials/how-to-use-array-methods-in-javascript-mutator-methods
+- https://learn.microsoft.com/en-gb/dotnet/architecture/modern-web-apps-azure/architectural-principles
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find
+- https://www.freecodecamp.org/news/javascript-filter-method/
+- https://www.sqlite.org/atomiccommit.html
 - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
 - https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label
@@ -524,11 +531,14 @@ A remaining limitation is that overdue statuses are recalculated when the loan l
 
 ### 7.9 References
 
-- https://javascript.info/date
-- https://www.w3schools.com/js/js_date_methods.asp
-- https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
-- https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- https://www.iso.org/iso-8601-date-and-time-format.html
+- https://redux.js.org/usage/deriving-data-selectors
+- https://www.influxdata.com/blog/javascript-date-comparison-guide-influxdb/
+- https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
 - https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live
+- https://www.freecodecamp.org/news/callbacks-higher-order-functions-in-javascript/
+- https://javascript.info/date
+- https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
 - https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 
 
@@ -612,9 +622,12 @@ A remaining limitation is that the application uses linear filtering across all 
 
 ### 8.9 References
 
+- https://design-system.w3.org/styles/buttons.html
 - https://developer.mozilla.org/en-US/docs/Web/API/Element/input_event
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes
-- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase
+- https://www.telerik.com/blogs/debouncing-your-framework
+- https://www.freecodecamp.org/news/how-to-check-if-a-string-contains-a-substring-javascript/
+- https://design.gitlab.com/patterns/empty-states
+- https://www.freecodecamp.org/news/javascript-filter-method/
 - https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout
 - https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout
 - https://docs.cypress.io/api/commands/clock
@@ -792,13 +805,16 @@ Further improvements could include automated regression testing and additional v
 
 ### 10.9 References
 
+- https://blog.logrocket.com/programmatically-downloading-files-browser/
+- https://www.papaparse.com/docs
+- https://www.bennadel.com/blog/3456-exploring-plain-text-data-uris-and-the-anchor-download-attribute-in-javascript.htm
+- https://www.ietf.org/ietf-ftp/rfc/rfc4180.txt.pdf
+- https://community.owasp.org/attacks/CSV_Injection
 - https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data
-- https://javascript.info/url
+- https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/security-outcomes
 - https://html.spec.whatwg.org/multipage/links.html#downloading-resources
 - https://javascript.info/blob
 - https://javascript.info/array-methods
-- https://datatracker.ietf.org/doc/html/rfc4180
-- https://owasp.org/www-community/attacks/CSV_Injection
 
 ## Final UI Improvements and Accessibility Testing
 
